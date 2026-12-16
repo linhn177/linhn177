@@ -14,8 +14,10 @@
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-0.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/project-0.svg"><img alt="Project: coming soon" src="assets/dark/project-0.svg" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-1.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/project-1.svg"><img alt="Project: coming soon" src="assets/dark/project-1.svg" width="49%"></picture>
+<a href="https://github.com/AlexanderGiannak/Shaadiest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-0.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/project-0.svg"><img alt="Project: Shaadiest" src="assets/dark/project-0.svg" width="49%"></picture></a>
+<a href="https://github.com/linhn177/fullstackopen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-1.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/project-1.svg"><img alt="Project: fullstackopen" src="assets/dark/project-1.svg" width="49%"></picture></a>
+<a href="https://github.com/linhn177/watt2do-nine"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-2.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/project-2.svg"><img alt="Project: watt2do-nine" src="assets/dark/project-2.svg" width="49%"></picture></a>
+<a href="https://github.com/linhn177/usf-freshman-seminar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-3.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/project-3.svg"><img alt="Project: usf-freshman-seminar" src="assets/dark/project-3.svg" width="49%"></picture></a>
 
 </div>
 
