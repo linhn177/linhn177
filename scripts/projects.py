@@ -1,0 +1,48 @@
+"""Featured project cards (one SVG per card so each can be a real link)."""
+from svgkit import svg, esc, wrap, trunc
+
+W, H = 430, 156
+
+
+def _frame(t, title, i):
+    css = (
+        f".sweep{{animation:sweep 5s ease-in-out infinite;animation-delay:{i*0.7:.1f}s}}"
+        f"@keyframes sweep{{0%{{transform:translateX(0);opacity:0}}15%,85%{{opacity:1}}100%{{transform:translateX({W-80}px);opacity:0}}}}"
+    )
+    head = (
+        f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="13" fill="{t["panel"]}"/>'
+        f'<rect class="sweep" x="20" y="1.5" width="60" height="2.5" fill="{t["hi"]}"/>'
+        f'<g transform="translate(22,26)" fill="{t["accent"]}"><rect width="16" height="4"/><rect y="4" width="22" height="14"/></g>'
+        f'<text x="52" y="42" font-size="15" class="b" fill="{t["hi"]}">{esc(trunc(title, 28))}</text>'
+    )
+    return head, css
+
+
+def card(repo, t, i):
+    head, css = _frame(t, repo["name"], i)
+    lines = wrap(repo.get("description") or "No description yet.", 50, 3)
+    body = [head]
+    for k, ln in enumerate(lines):
+        body.append(f'<text x="24" y="{72+k*20}" font-size="13" fill="{t["text"]}">{esc(ln)}</text>')
+    lang = (repo.get("primaryLanguage") or {}).get("name")
+    x = 24
+    if lang:
+        body.append(f'<rect x="{x}" y="{H-33}" width="10" height="10" fill="{t["accent"]}"/>')
+        body.append(f'<text x="{x+16}" y="{H-24}" font-size="12" fill="{t["muted"]}">{esc(lang)}</text>')
+        x += 36 + len(lang) * 7.4
+    body.append(f'<text x="{x}" y="{H-24}" font-size="12" fill="{t["muted"]}">★ {repo.get("stargazerCount", 0)}</text>')
+    body.append(f'<text x="{x+58}" y="{H-24}" font-size="12" fill="{t["muted"]}">⑂ {repo.get("forkCount", 0)}</text>')
+    return svg(W, H, "".join(body), t, css)
+
+
+def placeholder(t, i):
+    head, css = _frame(t, "next-project", i)
+    css += ".ld{transform-box:fill-box;transform-origin:left center;animation:ld 4s steps(10) infinite}@keyframes ld{0%{transform:scaleX(0)}90%,100%{transform:scaleX(1)}}"
+    body = [
+        head,
+        f'<text x="24" y="76" font-size="13" fill="{t["text"]}">$ git init</text>',
+        f'<text x="24" y="98" font-size="13" fill="{t["muted"]}">building something new...</text>',
+        f'<rect x="24" y="{H-34}" width="200" height="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-opacity=".6"/>',
+        f'<rect class="ld" x="24" y="{H-34}" width="200" height="10" fill="{t["accent"]}"/>',
+    ]
+    return svg(W, H, "".join(body), t, css)

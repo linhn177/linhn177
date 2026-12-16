@@ -1,0 +1,58 @@
+{
+  "username": "linhn177",
+  "display_name": "Linh Nguyen",
+  "tagline": "B.S. Computer Science · University of South Florida",
+  "location": "Tampa, FL, USA",
+  "linkedin": "https://www.linkedin.com/in/linhn177/",
+  "photo": {
+    "path": "assets/photo/source.png",
+    "crop": [
+      200,
+      10,
+      720
+    ],
+    "grid": 64
+  },
+  "about": [
+    "init: B.S. Computer Science @ University of South Florida",
+    "feat: freshman year, learning programming concepts",
+    "feat: working on hands-on projects",
+    "wanted: hackathon teammates",
+    "help-wanted: AI/ML",
+    "docs: ask me about the culture of Vietnam",
+    "fun: solves Rubik's cubes"
+  ],
+  "stack": [
+    {
+      "name": "Python",
+      "slug": "python"
+    },
+    {
+      "name": "JavaScript",
+      "slug": "javascript"
+    },
+    {
+      "name": "HTML5",
+      "slug": "html5"
+    },
+    {
+      "name": "CSS",
+      "slug": "css"
+    },
+    {
+      "name": "Git",
+      "slug": "git"
+    },
+    {
+      "name": "GitHub",
+      "slug": "github"
+    }
+  ],
+  "projects": {
+    "max": 4,
+    "exclude": [
+      "linhn177"
+    ],
+    "pin_first": []
+  }
+}

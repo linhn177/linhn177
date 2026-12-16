@@ -1,13 +1,22 @@
-# Hi there 👋 I'm Linh Nguyen
+<div align="center">
 
-I'm a freshman majoring in Computer Science at University of South Florida, United States.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/hero.svg"><img alt="Linh Nguyen — B.S. Computer Science · University of South Florida" src="assets/dark/hero.svg" width="100%"></picture>
 
-- 🔭 I’m currently working on hands-on projects
-- 🌱 I’m currently learning programming concepts
-- 👯 I’m looking to collaborate on hackathons
-- 🤔 I’m looking for help with AI/ML
-- 💬 Ask me about culture of my home country Vietnam
-- 📫 How to reach me: https://www.linkedin.com/in/linhn177/
-- 😄 Pronouns: she/her
-- ⚡ Fun fact: I love solving Rubik's cubes
+</div>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/about.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/about.svg"><img alt="About me as a git log" src="assets/dark/about.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/stack.svg"><img alt="Technology stack" src="assets/dark/stack.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stats.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/stats.svg"><img alt="GitHub stats" src="assets/dark/stats.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/heatmap.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/heatmap.svg"><img alt="Contribution heatmap and streaks" src="assets/dark/heatmap.svg" width="100%"></picture>
+
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-0.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/project-0.svg"><img alt="Project: coming soon" src="assets/dark/project-0.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/project-1.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/project-1.svg"><img alt="Project: coming soon" src="assets/dark/project-1.svg" width="49%"></picture>
+
+</div>
+
+<a href="https://www.linkedin.com/in/linhn177/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/connect.svg"><source media="(prefers-color-scheme: light)" srcset="assets/light/connect.svg"><img alt="Connect on LinkedIn" src="assets/dark/connect.svg" width="100%"></picture></a>
