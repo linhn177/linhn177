@@ -25,7 +25,7 @@ def build_levels(cfg, root):
 
 
 def portrait_fragment(levels, t, x0, y0, cell, T=22):
-    """Pixels appear at random moments (~5s spread), hold, then dissolve randomly with the loop."""
+    """Pixels switch on over 5s, hold, then switch off over the last 5s."""
     g = len(levels)
     rnd = random.Random(7)
     ramp = t["ramp"]
@@ -37,8 +37,8 @@ def portrait_fragment(levels, t, x0, y0, cell, T=22):
             )
     size = g * cell
     css = (
-        f".p{{animation:px {T}s ease-in-out infinite both}}"
-        "@keyframes px{0%{opacity:0}5.5%{opacity:1}88%{opacity:1}100%{opacity:0}}"
+        f".p{{animation:px {T}s steps(1, end) infinite both}}"
+        "@keyframes px{0%{opacity:0}0.1%{opacity:1}76%,100%{opacity:0}}"
     )
     css += "".join(f".d{k}{{animation-delay:{k*0.14:.2f}s}}" for k in range(36))  # after .p, or the shorthand resets the delay
     body = (
