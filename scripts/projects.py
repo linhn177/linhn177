@@ -16,13 +16,13 @@ def _sweep(i, count, travel):
         slots.extend(order)
     if slots[-1] == slots[0]:
         slots[-2], slots[-1] = slots[-1], slots[-2]
-    duration = len(slots) * 2.5
+    duration = len(slots) * 5.5
     frames = []
     for slot, card_id in enumerate(slots):
         if card_id != i:
             continue
-        for offset, x, opacity in [(0, 0, 0), (.3, .08, 1), (1.7, .92, 1), (2, 1, 0)]:
-            pct = (slot * 2.5 + offset) * 100 / duration
+        for offset, x, opacity in [(0, 0, 0), (.75, .05, 1), (4.25, .95, 1), (5, 1, 0)]:
+            pct = (slot * 5.5 + offset) * 100 / duration
             frames.append(f"{pct:.5f}%{{transform:translateX({travel*x:g}px);opacity:{opacity}}}")
     return (f".sweep{{opacity:0;animation:sweep {duration:g}s linear infinite}}"
             + "@keyframes sweep{" + "".join(frames) + "}")
@@ -30,7 +30,8 @@ def _sweep(i, count, travel):
 
 def _frame(t, title, i, count):
     trail = 200
-    css = _sweep(i, count, W - trail - 40) + (
+    start = 80 - trail  # Keep the original leading edge travel from 80 to W.
+    css = _sweep(i, count, W - 80) + (
         f".pulse{{opacity:.25;animation:pulse 5s ease-in-out {i*0.7:.1f}s infinite both}}"
         "@keyframes pulse{0%,55%,100%{opacity:.25}25%{opacity:1}}"
     )
@@ -43,15 +44,14 @@ def _frame(t, title, i, count):
         '<use href="#heading"/></g>'
         '<defs><linearGradient id="trail">'
         f'<stop stop-color="{t["glow"]}" stop-opacity="0"/>'
-        f'<stop offset=".3" stop-color="{t["hi"]}" stop-opacity=".65"/>'
-        '<stop offset=".5" stop-color="#F1FAFF"/>'
-        f'<stop offset=".7" stop-color="{t["hi"]}" stop-opacity=".65"/>'
-        f'<stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/>'
-        '</linearGradient><filter id="softEdge" y="-300%" height="700%">'
-        '<feGaussianBlur stdDeviation="2.6"/></filter></defs>'
-        '<g class="sweep" fill="url(#trail)">'
-        f'<rect x="20" y="1" width="{trail}" height="4" filter="url(#softEdge)"/>'
-        f'<rect x="20" y="1.5" width="{trail}" height="2.5"/></g>'
+        f'<stop offset=".55" stop-color="{t["hi"]}" stop-opacity=".45"/>'
+        '<stop offset="1" stop-color="#F1FAFF"/>'
+        '</linearGradient><filter id="softEdge" x="0%" width="100%" y="-300%" height="700%">'
+        '<feGaussianBlur stdDeviation="2.6"/></filter>'
+        f'<clipPath id="topEdge"><rect x="14" width="{W-28}" height="16"/></clipPath></defs>'
+        '<g clip-path="url(#topEdge)"><g class="sweep" fill="url(#trail)">'
+        f'<rect x="{start}" y="1" width="{trail}" height="4" filter="url(#softEdge)"/>'
+        f'<rect x="{start}" y="1.5" width="{trail}" height="2.5"/></g></g>'
         '<g id="heading">'
         f'<g transform="translate(22,26)" fill="{t["accent"]}"><rect width="16" height="4"/><rect y="4" width="22" height="14"/></g>'
         f'<text x="52" y="42" font-size="15" class="b" fill="{t["hi"]}">{esc(trunc(title, 28))}</text>'
