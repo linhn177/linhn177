@@ -1,7 +1,7 @@
 """Terminal footer split into adjacent images for independent README links."""
 from svgkit import svg, window_bar
 
-W, H = 880, 150
+W, H = 880, 176
 
 
 def build(cfg, data, t):
@@ -14,28 +14,31 @@ def build(cfg, data, t):
     )
     body = [
         window_bar(W, f"~/{cfg['username']}  —  git push", t),
-        f'<text x="32" y="70" font-size="14" fill="{t["hi"]}">$</text>',
-        f'<text x="52" y="70" font-size="14" fill="{t["text"]}">git push origin main</text>',
-        f'<text x="32" y="96" font-size="12" fill="{t["muted"]}">Writing objects: 100% ({n}/{n}), done.</text>',
-        f'<rect x="32" y="108" width="216" height="12" fill="{t["panel"]}" stroke="{t["border"]}" stroke-opacity=".6"/>',
-        f'<rect class="bar" x="32" y="108" width="216" height="12" fill="{t["accent"]}"/>',
-        f'<text class="done" x="258" y="119" font-size="12" fill="{t["hi"]}">connected.</text>',
+        f'<text x="32" y="66" font-size="14" fill="{t["hi"]}">$</text>',
+        f'<text x="52" y="66" font-size="14" fill="{t["text"]}">git push origin main</text>',
+        f'<text x="32" y="95" font-size="12" fill="{t["muted"]}">Writing objects: 100% ({n}/{n}), done.</text>',
+        f'<rect x="32" y="124" width="380" height="12" fill="{t["panel"]}" stroke="{t["border"]}" stroke-opacity=".6"/>',
+        f'<rect class="bar" x="32" y="124" width="380" height="12" fill="{t["accent"]}"/>',
+        f'<text class="done" x="424" y="135" font-size="12" fill="{t["hi"]}">connected.</text>',
     ]
-    slices = [("terminal", 0, 352)]
+    # Split between button rows so each link has its own image.
+    slices = [("push-top", 0, 0, 528, 104), ("push-bottom", 0, 104, 528, 72)]
     for i, label in enumerate(("LinkedIn", "Devpost", "GitHub", "Email")):
-        left = 352 + i * 132
-        slices.append((f"contact-{label.lower()}", left, 132))
-        x = left + 7
+        row, col = divmod(i, 2)
+        left = 528 + col * 176
+        top, height = (104, 72) if row else (0, 104)
+        slices.append((f"grid-{label.lower()}", left, top, 176, height))
+        x, y = left + 9, 46 + row * 64
         body.append(
-            f'<g class="btn"><rect x="{x}" y="60" width="118" height="52" rx="26" fill="{t["primary"]}"/>'
-            f'<text x="{x+59}" y="92" font-size="15" class="b" text-anchor="middle" fill="#FFFFFF">{label}  →</text></g>'
+            f'<g class="btn"><rect x="{x}" y="{y}" width="158" height="52" rx="26" fill="{t["primary"]}"/>'
+            f'<text x="{x+79}" y="{y+32}" font-size="15" class="b" text-anchor="middle" fill="#FFFFFF">{label}  →</text></g>'
         )
     # Each viewport shows a contiguous slice of the same terminal window.
     full = svg(W, H, "".join(body), t, css)
     return {
         name: full.replace(
             f'width="{W}" height="{H}" viewBox="0 0 {W} {H}"',
-            f'width="{width}" height="{H}" viewBox="{left} 0 {width} {H}"', 1
+            f'width="{width}" height="{height}" viewBox="{left} {top} {width} {height}"', 1
         )
-        for name, left, width in slices
+        for name, left, top, width, height in slices
     }
