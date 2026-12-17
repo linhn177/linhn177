@@ -10,7 +10,7 @@
 
 <img alt="GitHub stats" src="assets/dark/stats.svg" width="100%">
 
-<img alt="Contribution heatmap and streaks" src="assets/dark/heatmap.svg" width="100%">
+<img alt="Contribution heatmap and streaks" src="assets/dark/contributions.svg" width="100%">
 
 <div align="center">
 

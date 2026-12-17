@@ -71,7 +71,7 @@ def main():
             "about": about.build(cfg, t),
             "stack": stack.build(cfg, t, ROOT),
             "stats": stats.build(cfg, data, t),
-            "heatmap": heatmap.build(cfg, data, t),
+            "contributions": heatmap.build(cfg, data, t),
             "connect": connect.build(cfg, data, t),
         }
         for i, r in enumerate(cards):
@@ -90,7 +90,7 @@ def main():
         "{{about}}": picture("about", "About me as a git log"),
         "{{stack}}": picture("stack", "Technology stack"),
         "{{stats}}": picture("stats", "GitHub stats"),
-        "{{heatmap}}": picture("heatmap", "Contribution heatmap and streaks"),
+        "{{heatmap}}": picture("contributions", "Contribution heatmap and streaks"),
         "{{projects}}": proj_html,
         "{{connect}}": picture("connect", "Connect on LinkedIn", href=cfg["linkedin"]),
     }
