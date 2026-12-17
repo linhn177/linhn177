@@ -14,7 +14,7 @@ THEMES = {
         # contribution levels, low -> high
         "heat":    ["#0B2250", "#143C91", "#2A6BFF", "#5B94FD", "#BFE0FF"],
         # photo luminance ramp, dark -> light
-        "ramp":    ["#0A1B3A", "#143C91", "#2A6BFF", "#8FC1FF", "#F2F8FF"],
+        "ramp":    ["#183669", "#2050AC", "#2A6BFF", "#8FC1FF", "#F2F8FF"],
     },
     "light": {
         "bg":      "#F4F8FF",

@@ -27,7 +27,10 @@ def build_levels(cfg, root):
 def portrait_fragment(levels, t, x0, y0, cell, T=22):
     """Pixels switch on over 5s, hold, then switch off over the last 5s."""
     g = len(levels)
-    rnd = random.Random(7)
+    # Spread the reveal evenly across five seconds at 60 frames per second.
+    frames = 300
+    order = [i % frames for i in range(g * g)]
+    random.Random(7).shuffle(order)
     ramp = t["ramp"]
     # Keep a one-unit gap regardless of the grid resolution.
     inset = 0.5
@@ -36,16 +39,16 @@ def portrait_fragment(levels, t, x0, y0, cell, T=22):
     for j, row in enumerate(levels):
         for i, lv in enumerate(row):
             rects.append(
-                f'<rect class="p d{rnd.randrange(36)}" x="{x0 + i*cell + inset:.3f}" y="{y0 + j*cell + inset:.3f}" width="{pixel:.3f}" height="{pixel:.3f}" rx="{pixel * 1.2 / 5.8:.2f}" fill="{ramp[lv]}"/>'
+                f'<rect class="p d{order[j*g+i]}" x="{x0 + i*cell + inset:.3f}" y="{y0 + j*cell + inset:.3f}" width="{pixel:.3f}" height="{pixel:.3f}" rx="{pixel * 1.2 / 5.8:.2f}" fill="{ramp[lv]}"/>'
             )
     size = g * cell
     css = (
         f".p{{animation:px {T}s steps(1, end) infinite both}}"
         "@keyframes px{0%{opacity:0}0.1%{opacity:1}76%,100%{opacity:0}}"
     )
-    css += "".join(f".d{k}{{animation-delay:{k*0.14:.2f}s}}" for k in range(36))  # after .p, or the shorthand resets the delay
+    css += "".join(f".d{k}{{animation-delay:{k/60:.4f}s}}" for k in range(frames))  # after .p, or the shorthand resets the delay
     body = (
-        f'<rect x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" rx="6" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1.5"/>'
+        f'<rect x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" rx="6" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>'
         f'<clipPath id="pc"><rect x="{x0}" y="{y0}" width="{size}" height="{size}"/></clipPath>'
         f'<g clip-path="url(#pc)">{"".join(rects)}</g>'
     )
