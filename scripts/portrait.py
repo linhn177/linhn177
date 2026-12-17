@@ -53,9 +53,23 @@ def portrait_fragment(levels, t, x0, y0, cell, T=22):
         "76.7%,100%{transform:scale(0)}}"
     )
     css += "".join(f".d{k}{{animation-delay:{k/60:.4f}s}}" for k in range(frames))  # after .p, or the shorthand resets the delay
+    # Blur the whole portrait once and composite the sharp pixels above it.
+    css += (
+        ".frameGlow{opacity:.6;animation:framePulse 5s ease-in-out infinite}"
+        "@keyframes framePulse{0%,100%{opacity:.35}50%{opacity:1}}"
+    )
     body = (
+        '<defs><filter id="frameBlur" x="-15%" y="-15%" width="130%" height="130%">'
+        '<feGaussianBlur stdDeviation="4"/></filter>'
+        '<filter id="photoBloom" x="-10%" y="-10%" width="120%" height="120%">'
+        '<feGaussianBlur stdDeviation="2.2"/>'
+        '<feColorMatrix type="matrix" values="0 0 0 0 .22  0 0 0 0 .52  0 0 0 0 1  0 .45 .25 0 0"/>'
+        '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+        f'<rect class="frameGlow" x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" '
+        f'rx="2.5" fill="none" stroke="{t["glow"]}" stroke-width="4" filter="url(#frameBlur)"/>'
+
         f'<rect x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" rx="2.5" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>'
         f'<clipPath id="pc"><rect x="{x0}" y="{y0}" width="{size}" height="{size}"/></clipPath>'
-        f'<g clip-path="url(#pc)">{"".join(rects)}</g>'
+        f'<g filter="url(#photoBloom)"><g clip-path="url(#pc)">{"".join(rects)}</g></g>'
     )
     return body, css

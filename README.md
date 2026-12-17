@@ -1,6 +1,6 @@
 <div align="center">
 
-<img alt="Linh Nguyen — B.S. Computer Science · University of South Florida" src="assets/dark/portrait-pop-loop-44.svg" width="100%">
+<img alt="Linh Nguyen — B.S. Computer Science · University of South Florida" src="assets/dark/portrait-glow-44.svg" width="100%">
 
 </div>
 
