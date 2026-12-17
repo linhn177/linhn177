@@ -55,17 +55,28 @@ def portrait_fragment(levels, t, x0, y0, cell, T=22):
     css += "".join(f".d{k}{{animation-delay:{k/60:.4f}s}}" for k in range(frames))  # after .p, or the shorthand resets the delay
     # A negative offset moves the highlight clockwise by one full perimeter.
     css += (
-        ".runner{stroke-dasharray:9 91;stroke-linecap:round;animation:orbit 4s linear infinite}"
+        ".runner{stroke-linecap:round;animation:orbit 4s linear infinite}"
         "@keyframes orbit{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}"
     )
     frame = f'x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" rx="2.5" fill="none"'
+    # Nest translucent dashes around one moving midpoint to fade along corners too.
+    trail = []
+    for i in range(32):
+        length = 34 - i
+        inset_pct = i / 2
+        color = t["accent"] if i < 12 else t["hi"] if i < 23 else "#F1FAFF"
+        trail.append(
+            f'<rect {frame} class="runner" pathLength="100" stroke="{color}" '
+            f'stroke-width="{2.6 - i * .035:.2f}" stroke-opacity="{.012 + i * .004:.3f}" '
+            f'stroke-dasharray="{length} {100-length}" style="animation-delay:-{inset_pct * .04:.3f}s"/>'
+        )
     body = (
         '<defs><filter id="frameBlur" x="-15%" y="-15%" width="130%" height="130%">'
-        '<feGaussianBlur stdDeviation="2.6"/></filter></defs>'
+        '<feGaussianBlur stdDeviation="2.8" result="halo"/>'
+        '<feMerge><feMergeNode in="halo"/><feMergeNode in="halo"/>'
+        '<feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
         f'<rect {frame} stroke="{t["border"]}" stroke-width="1.5"/>'
-        f'<rect {frame} class="runner" pathLength="100" stroke="{t["glow"]}" stroke-width="5" filter="url(#frameBlur)"/>'
-        f'<rect {frame} class="runner" pathLength="100" stroke="{t["hi"]}" stroke-width="2.5"/>'
-        f'<rect {frame} class="runner" pathLength="100" stroke="#F1FAFF" stroke-width="1"/>'
+        f'<g filter="url(#frameBlur)">{"".join(trail)}</g>'
         f'<clipPath id="pc"><rect x="{x0}" y="{y0}" width="{size}" height="{size}"/></clipPath>'
         f'<g clip-path="url(#pc)">{"".join(rects)}</g>'
     )
