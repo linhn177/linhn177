@@ -76,13 +76,13 @@ def main():
             **connect.build(cfg, data, t),
         }
         for i, r in enumerate(cards):
-            files[f"project-straight-{i}"] = projects.card(r, t, i, len(cards)) if r else projects.placeholder(t, i, len(cards))
+            files[f"project-clipped-{i}"] = projects.card(r, t, i, len(cards)) if r else projects.placeholder(t, i, len(cards))
         for fname, content in files.items():
             (out / f"{fname}.svg").write_text(content, encoding="utf-8")
         print(f"[{name}] wrote {len(files)} svgs")
 
     proj_html = "\n".join(
-        picture(f"project-straight-{i}", f"Project: {r['name'] if r else 'coming soon'}", "49%", r["url"] if r else None)
+        picture(f"project-clipped-{i}", f"Project: {r['name'] if r else 'coming soon'}", "49%", r["url"] if r else None)
         for i, r in enumerate(cards)
     )
     tpl = (ROOT / "README.template.md").read_text(encoding="utf-8")
