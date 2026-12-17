@@ -6,7 +6,7 @@
 
 <img alt="About me as a git log" src="assets/dark/about.svg" width="100%">
 
-<img alt="Technology stack" src="assets/dark/stack.svg" width="100%">
+<img alt="Technology stack" src="assets/dark/stack-glow.svg" width="100%">
 
 <img alt="GitHub stats" src="assets/dark/stats-flash.svg" width="100%">
 

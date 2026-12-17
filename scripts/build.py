@@ -70,7 +70,7 @@ def main():
         files = {
             banner: hero.build(cfg, levels, t),
             "about": about.build(cfg, t),
-            "stack": stack.build(cfg, t, ROOT),
+            "stack-glow": stack.build(cfg, t, ROOT),
             "stats-flash": stats.build(cfg, data, t),
             "contributions": heatmap.build(cfg, data, t),
             **connect.build(cfg, data, t),
@@ -89,7 +89,7 @@ def main():
     repl = {
         "{{hero}}": picture(banner, f"{cfg['display_name']} — {cfg['tagline']}"),
         "{{about}}": picture("about", "About me as a git log"),
-        "{{stack}}": picture("stack", "Technology stack"),
+        "{{stack}}": picture("stack-glow", "Technology stack"),
         "{{stats}}": picture("stats-flash", "GitHub stats"),
         "{{heatmap}}": picture("contributions", "Contribution heatmap and streaks"),
         "{{projects}}": proj_html,
