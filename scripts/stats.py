@@ -10,11 +10,10 @@ def _fill(v):
 
 
 def build(cfg, data, t):
+    # Animate only filled cells. Implicit endpoints restore each cell's own shade.
     css = (
-        ".sq{animation:sq 8s ease-in-out infinite both}"
-        "@keyframes sq{0%{opacity:0}8%,90%{opacity:1}100%{opacity:0}}"
-        ".bar{transform-box:fill-box;transform-origin:left center;animation:grow 8s ease-in-out infinite both}"
-        "@keyframes grow{0%{transform:scaleX(0)}25%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}"
+        ".sq{animation:flash 5s ease-out infinite}"
+        "@keyframes flash{3%{fill:#EFFBFF}7%{fill:#83CEFF}14%,100%{fill:var(--base)}}"
     )
     body = [window_bar(W, f"~/{cfg['username']}/stats", t), section_header(32, 66, "stats", "gh api graphql --user", t)]
     stats = [("commits", data["commits"]), ("PRs", data["prs"]), ("issues", data["issues"]), ("stars", data["stars"]), ("repos", data["repos"])]
@@ -27,12 +26,12 @@ def build(cfg, data, t):
             y = 114 + (9 - k) * 15
             on = k < n
             col = t["heat"][min(4, 1 + k // 3)] if on else t["panel"]
-            delay = c * 0.18 + k * 0.07
+            delay = c * 0.22 + k * 0.055
             cls = 'class="sq" ' if on else ""
             stroke = "" if on else f'stroke="{t["border"]}" stroke-opacity=".35" '
             body.append(
                 f'<rect {cls}x="{x}" y="{y}" width="56" height="11" rx="1.5" fill="{col}" {stroke}'
-                f'style="animation-delay:{delay:.2f}s"/>'
+                f'style="--base:{col};animation-delay:{delay:.2f}s"/>'
             )
         body.append(f'<text x="{x}" y="284" font-size="12" fill="{t["muted"]}">{esc(label)}</text>')
     # languages
@@ -52,6 +51,6 @@ def build(cfg, data, t):
             cls = f'class="sq" ' if on else ""
             body.append(
                 f'<rect {cls}x="{lx+100+k*10}" y="{y-10}" width="8" height="11" fill="{t["accent"] if on else t["panel"]}" '
-                f'style="animation-delay:{0.3+i*0.2+k*0.03:.2f}s"/>'
+                f'style="--base:{t["accent"] if on else t["panel"]};animation-delay:{1.4+i*0.19+k*0.045:.2f}s"/>'
             )
     return svg(W, H, "".join(body), t, css)
