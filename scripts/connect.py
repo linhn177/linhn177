@@ -1,7 +1,19 @@
 """Terminal footer split into adjacent images for independent README links."""
-from svgkit import svg, window_bar
+from pathlib import Path
+import xml.etree.ElementTree as ET
+from svgkit import svg, window_bar, CHAR_W
 
 W, H = 880, 176
+
+
+def button_icon(label, x, y):
+    if label == "Email":
+        path = "M1 4h22v16H1z M3 6l9 7 9-7H3z M3 8.5V18h18V8.5l-9 7z"
+    else:
+        # Use the local Simple Icons paths so GitHub needs no external resources.
+        source = Path(__file__).resolve().parents[1] / "assets" / "icons" / f"{label.lower()}.svg"
+        path = ET.parse(source).find("{http://www.w3.org/2000/svg}path").attrib["d"]
+    return f'<path transform="translate({x} {y}) scale(0.666667)" fill="white" fill-rule="evenodd" d="{path}"/>'
 
 
 def build(cfg, data, t):
@@ -27,11 +39,14 @@ def build(cfg, data, t):
         row, col = divmod(i, 2)
         left = 528 + col * 176
         top, height = (104, 72) if row else (0, 104)
-        slices.append((f"compact-{label.lower()}", left, top, 176, height))
+        slices.append((f"social-{label.lower()}", left, top, 176, height))
         x, y = left + 22, 57 + row * 54
+        caption = label + " \u2192"
+        icon_x = x + (132 - 16 - 6 - len(caption) * 15 * CHAR_W) / 2
         body.append(
             f'<g class="btn"><rect x="{x}" y="{y}" width="132" height="40" rx="20" fill="{t["primary"]}"/>'
-            f'<text x="{x+66}" y="{y+25}" font-size="15" class="b" text-anchor="middle" fill="#FFFFFF">{label}  →</text></g>'
+            + button_icon(label, icon_x, y + 12)
+            + f'<text x="{icon_x+22}" y="{y+25}" font-size="15" class="b" fill="#FFFFFF">{caption}</text></g>'
         )
     # Each viewport shows a contiguous slice of the same terminal window.
     full = svg(W, H, "".join(body), t, css)
