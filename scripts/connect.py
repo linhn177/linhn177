@@ -25,6 +25,10 @@ def build(cfg, data, t):
         ".btn{animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{opacity:.7}}"
     )
     body = [
+        '<defs><filter id="labelGlow" x="-25%" y="-75%" width="150%" height="250%">'
+        '<feGaussianBlur stdDeviation="1.8"/>'
+        '<feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer>'
+        '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>',
         window_bar(W, f"~/{cfg['username']}  —  git push", t),
         f'<text x="32" y="66" font-size="14" fill="{t["hi"]}">$</text>',
         f'<text x="52" y="66" font-size="14" fill="{t["text"]}">git push origin main</text>',
@@ -39,14 +43,14 @@ def build(cfg, data, t):
         row, col = divmod(i, 2)
         left = 528 + col * 176
         top, height = (104, 72) if row else (0, 104)
-        slices.append((f"centered-{label.lower()}", left, top, 176, height))
+        slices.append((f"glow-{label.lower()}", left, top, 176, height))
         x, y = left + 22, 57 + row * 54
         label_width = len(label) * 15 * CHAR_W
         icon_x = x + (132 - 16 - 6 - label_width) / 2
         body.append(
-            f'<g class="btn"><rect x="{x}" y="{y}" width="132" height="40" rx="20" fill="{t["primary"]}"/>'
+            f'<g class="btn"><rect x="{x}" y="{y}" width="132" height="40" rx="5" fill="{t["primary"]}"/>'
             + button_icon(label, icon_x, y + 12)
-            + f'<text x="{icon_x+22}" y="{y+25}" font-size="15" class="b" fill="#FFFFFF" textLength="{label_width}">{label}</text></g>'
+            + f'<text x="{icon_x+22}" y="{y+25}" font-size="15" class="b" fill="#FFFFFF" filter="url(#labelGlow)" textLength="{label_width}">{label}</text></g>'
         )
     # Each viewport shows a contiguous slice of the same terminal window.
     full = svg(W, H, "".join(body), t, css)
