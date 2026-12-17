@@ -22,12 +22,11 @@ def build(cfg, data, t):
         ".bar{transform-box:fill-box;transform-origin:left center;animation:push 6s steps(24) infinite both}"
         "@keyframes push{0%{transform:scaleX(0)}70%,95%{transform:scaleX(1)}100%{transform:scaleX(0)}}"
         ".done{animation:done 6s steps(1) infinite both}@keyframes done{0%,69%{opacity:0}70%,95%{opacity:1}100%{opacity:0}}"
-        ".btn{animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{opacity:.7}}"
     )
     body = [
         '<defs><filter id="labelGlow" x="-25%" y="-75%" width="150%" height="250%">'
         '<feGaussianBlur stdDeviation="1.8"/>'
-        '<feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer>'
+        '<feComponentTransfer><feFuncA type="linear" slope="0.85"/></feComponentTransfer>'
         '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>',
         window_bar(W, f"~/{cfg['username']}  —  git push", t),
         f'<text x="32" y="66" font-size="14" fill="{t["hi"]}">$</text>',
@@ -43,14 +42,14 @@ def build(cfg, data, t):
         row, col = divmod(i, 2)
         left = 528 + col * 176
         top, height = (104, 72) if row else (0, 104)
-        slices.append((f"glow-{label.lower()}", left, top, 176, height))
-        x, y = left + 22, 57 + row * 54
+        slices.append((f"navy-{label.lower()}", left, top, 176, height))
+        x, y = left + (50 if col == 0 else 10), 66 + row * 44
         label_width = len(label) * 15 * CHAR_W
-        icon_x = x + (132 - 16 - 6 - label_width) / 2
+        icon_x = x + (116 - 16 - 6 - label_width) / 2
         body.append(
-            f'<g class="btn"><rect x="{x}" y="{y}" width="132" height="40" rx="5" fill="{t["primary"]}"/>'
-            + button_icon(label, icon_x, y + 12)
-            + f'<text x="{icon_x+22}" y="{y+25}" font-size="15" class="b" fill="#FFFFFF" filter="url(#labelGlow)" textLength="{label_width}">{label}</text></g>'
+            f'<g class="btn"><rect x="{x}" y="{y}" width="116" height="32" rx="5" fill="#102B57" stroke="#21477C"/>'
+            + button_icon(label, icon_x, y + 8)
+            + f'<text x="{icon_x+22}" y="{y+21}" font-size="15" class="b" fill="#FFFFFF" filter="url(#labelGlow)" textLength="{label_width}">{label}</text></g>'
         )
     # Each viewport shows a contiguous slice of the same terminal window.
     full = svg(W, H, "".join(body), t, css)
