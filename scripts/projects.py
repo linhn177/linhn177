@@ -5,9 +5,10 @@ W, H = 430, 156
 
 
 def _frame(t, title, i):
+    trail = 200
     css = (
-        f".sweep{{animation:sweep 5s ease-in-out infinite;animation-delay:{i*0.7:.1f}s}}"
-        f"@keyframes sweep{{0%{{transform:translateX(0);opacity:0}}15%,85%{{opacity:1}}100%{{transform:translateX({W-80}px);opacity:0}}}}"
+        f".sweep{{animation:sweep 5s ease-in-out infinite backwards;animation-delay:{i*0.7:.1f}s}}"
+        f"@keyframes sweep{{0%{{transform:translateX(0);opacity:0}}15%,85%{{opacity:1}}100%{{transform:translateX({W-trail-40}px);opacity:0}}}}"
         f".pulse{{opacity:.25;animation:pulse 5s ease-in-out {i*0.7:.1f}s infinite both}}"
         "@keyframes pulse{0%,55%,100%{opacity:.25}25%{opacity:1}}"
     )
@@ -18,7 +19,17 @@ def _frame(t, title, i):
         f'<g class="pulse" filter="url(#bloom)">'
         f'<rect x="2" y="2" width="{W-4}" height="{H-4}" rx="12" fill="none" stroke="{t["glow"]}" stroke-width="4"/>'
         '<use href="#heading"/></g>'
-        f'<rect class="sweep" x="20" y="1.5" width="60" height="2.5" fill="{t["hi"]}"/>'
+        '<defs><linearGradient id="trail">'
+        f'<stop stop-color="{t["glow"]}" stop-opacity="0"/>'
+        f'<stop offset=".3" stop-color="{t["hi"]}" stop-opacity=".65"/>'
+        '<stop offset=".5" stop-color="#F1FAFF"/>'
+        f'<stop offset=".7" stop-color="{t["hi"]}" stop-opacity=".65"/>'
+        f'<stop offset="1" stop-color="{t["glow"]}" stop-opacity="0"/>'
+        '</linearGradient><filter id="softEdge" y="-300%" height="700%">'
+        '<feGaussianBlur stdDeviation="2.6"/></filter></defs>'
+        '<g class="sweep" fill="url(#trail)">'
+        f'<rect x="20" y="1" width="{trail}" height="4" filter="url(#softEdge)"/>'
+        f'<rect x="20" y="1.5" width="{trail}" height="2.5"/></g>'
         '<g id="heading">'
         f'<g transform="translate(22,26)" fill="{t["accent"]}"><rect width="16" height="4"/><rect y="4" width="22" height="14"/></g>'
         f'<text x="52" y="42" font-size="15" class="b" fill="{t["hi"]}">{esc(trunc(title, 28))}</text>'
