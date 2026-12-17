@@ -92,6 +92,7 @@ def main():
         "{{stats}}": picture("stats", "GitHub stats"),
         "{{heatmap}}": picture("contributions", "Contribution heatmap and streaks"),
         "{{projects}}": proj_html,
+        "{{devpost}}": cfg["devpost"],
         "{{connect}}": picture("connect", "Connect on LinkedIn", href=cfg["linkedin"]),
     }
     for k, v in repl.items():

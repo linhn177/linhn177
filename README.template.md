@@ -19,3 +19,5 @@
 </div>
 
 {{connect}}
+
+<p align="center"><a href="{{devpost}}">View my hackathon projects on Devpost</a></p>
