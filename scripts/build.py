@@ -57,6 +57,7 @@ def main():
             data = github_data.empty()
 
     levels = portrait.build_levels(cfg, ROOT)
+    banner = f"portrait-{len(levels)}"
     chosen = pick_projects(cfg, data)
     cards = chosen[:] + [None] * max(0, 2 - len(chosen))  # always at least 2 cards
     cards = cards[: max(2, len(chosen))]
@@ -67,7 +68,7 @@ def main():
         for old in out.glob("project-*.svg"):
             old.unlink()
         files = {
-            "portrait": hero.build(cfg, levels, t),
+            banner: hero.build(cfg, levels, t),
             "about": about.build(cfg, t),
             "stack": stack.build(cfg, t, ROOT),
             "stats": stats.build(cfg, data, t),
@@ -86,7 +87,7 @@ def main():
     )
     tpl = (ROOT / "README.template.md").read_text(encoding="utf-8")
     repl = {
-        "{{hero}}": picture("portrait", f"{cfg['display_name']} — {cfg['tagline']}"),
+        "{{hero}}": picture(banner, f"{cfg['display_name']} — {cfg['tagline']}"),
         "{{about}}": picture("about", "About me as a git log"),
         "{{stack}}": picture("stack", "Technology stack"),
         "{{stats}}": picture("stats", "GitHub stats"),

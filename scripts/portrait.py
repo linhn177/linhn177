@@ -29,9 +29,9 @@ def portrait_fragment(levels, t, x0, y0, cell, T=22):
     g = len(levels)
     rnd = random.Random(7)
     ramp = t["ramp"]
-    # Match the name matrix: 5.8 units of color per 6.8-unit step.
-    pixel = cell * 5.8 / 6.8
-    inset = (cell - pixel) / 2
+    # Keep a one-unit gap regardless of the grid resolution.
+    inset = 0.5
+    pixel = cell - 2 * inset
     rects = []
     for j, row in enumerate(levels):
         for i, lv in enumerate(row):

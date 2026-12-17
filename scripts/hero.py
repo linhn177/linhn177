@@ -103,8 +103,9 @@ def build(cfg, levels, t):
     T = 22  # seconds per loop: matrix appears, name + 2 lines are revealed together, hold, dissolve
     start = 3.2
     nx, ny, step, size = 270, 100, 6.8, 5.8   # ny: block of 3 lines is vertically centred next to the portrait
-    half = len(levels) * step / 2
-    p_body, p_css = portrait_fragment(levels, t, 130 - half, 158 - half, step, T)
+    portrait_size = 190.4
+    half = portrait_size / 2
+    p_body, p_css = portrait_fragment(levels, t, 130 - half, 158 - half, portrait_size / len(levels), T)
     hold, fade = 0.5, 2.2
     matrix, name, kf, name_w, sweep = name_matrix(cfg["display_name"], nx, ny, step, size, t, T, start, hold, fade)
     ty = int(ny + 7 * step + 38)
