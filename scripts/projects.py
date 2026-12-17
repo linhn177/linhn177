@@ -6,10 +6,11 @@ W, H = 430, 156
 
 def _frame(t, title, i, count):
     trail, travel = 200, W
+    inset = 1.5
     # A second copy keeps the tail visible as the tip wraps to the left.
     streaks = "".join(
         f'<rect x="{x}" y="1" width="{trail}" height="4" filter="url(#softEdge)"/>'
-        f'<rect x="{x}" y="1.5" width="{trail}" height="2.5"/>'
+        f'<rect x="{x}" y="{inset}" width="{trail}" height="2.5"/>'
         for x in (-trail, travel - trail)
     )
     css = (
@@ -33,7 +34,7 @@ def _frame(t, title, i, count):
         '<stop offset="1" stop-color="#F1FAFF"/>'
         '</linearGradient><filter id="softEdge" x="0%" width="100%" y="-300%" height="700%">'
         '<feGaussianBlur stdDeviation="2.6"/></filter>'
-        f'<clipPath id="topEdge"><rect x="0" width="{travel}" height="16"/></clipPath></defs>'
+        f'<clipPath id="topEdge"><rect x="{inset}" y="{inset}" width="{W-2*inset}" height="{H-2*inset}" rx="{14-inset}"/></clipPath></defs>'
         '<g clip-path="url(#topEdge)"><g class="sweep" fill="url(#trail)">'
         f'{streaks}</g></g>'
         '</g><g id="heading">'

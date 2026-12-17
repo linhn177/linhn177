@@ -14,10 +14,10 @@
 
 <div align="center">
 
-<a href="https://github.com/AlexanderGiannak/Shaadiest"><img alt="Project: Shaadiest" src="assets/dark/project-clipped-0.svg" width="49%"></a>
-<a href="https://github.com/linhn177/fullstackopen"><img alt="Project: fullstackopen" src="assets/dark/project-clipped-1.svg" width="49%"></a>
-<a href="https://github.com/linhn177/watt2do-nine"><img alt="Project: watt2do-nine" src="assets/dark/project-clipped-2.svg" width="49%"></a>
-<a href="https://github.com/linhn177/usf-freshman-seminar"><img alt="Project: usf-freshman-seminar" src="assets/dark/project-clipped-3.svg" width="49%"></a>
+<a href="https://github.com/AlexanderGiannak/Shaadiest"><img alt="Project: Shaadiest" src="assets/dark/project-inset-0.svg" width="49%"></a>
+<a href="https://github.com/linhn177/fullstackopen"><img alt="Project: fullstackopen" src="assets/dark/project-inset-1.svg" width="49%"></a>
+<a href="https://github.com/linhn177/watt2do-nine"><img alt="Project: watt2do-nine" src="assets/dark/project-inset-2.svg" width="49%"></a>
+<a href="https://github.com/linhn177/usf-freshman-seminar"><img alt="Project: usf-freshman-seminar" src="assets/dark/project-inset-3.svg" width="49%"></a>
 
 </div>
 
