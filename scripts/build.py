@@ -20,13 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def picture(name, alt, width="100%", href=None):
-    img = (
-        f'<picture>'
-        f'<source media="(prefers-color-scheme: dark)" srcset="assets/dark/{name}.svg">'
-        f'<source media="(prefers-color-scheme: light)" srcset="assets/light/{name}.svg">'
-        f'<img alt="{alt}" src="assets/dark/{name}.svg" width="{width}">'
-        f"</picture>"
-    )
+    img = f'<img alt="{alt}" src="assets/dark/{name}.svg" width="{width}">'
     return f'<a href="{href}">{img}</a>' if href else img
 
 
