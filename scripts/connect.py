@@ -41,12 +41,12 @@ def build(cfg, data, t):
         top, height = (104, 72) if row else (0, 104)
         slices.append((f"social-{label.lower()}", left, top, 176, height))
         x, y = left + 22, 57 + row * 54
-        caption = label + " \u2192"
-        icon_x = x + (132 - 16 - 6 - len(caption) * 15 * CHAR_W) / 2
+        label_width = len(label) * 15 * CHAR_W
+        icon_x = x + (132 - 16 - 6 - label_width) / 2
         body.append(
             f'<g class="btn"><rect x="{x}" y="{y}" width="132" height="40" rx="20" fill="{t["primary"]}"/>'
             + button_icon(label, icon_x, y + 12)
-            + f'<text x="{icon_x+22}" y="{y+25}" font-size="15" class="b" fill="#FFFFFF">{caption}</text></g>'
+            + f'<text x="{icon_x+22}" y="{y+25}" font-size="15" class="b" fill="#FFFFFF" textLength="{label_width}">{label}</text></g>'
         )
     # Each viewport shows a contiguous slice of the same terminal window.
     full = svg(W, H, "".join(body), t, css)
