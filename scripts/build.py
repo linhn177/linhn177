@@ -94,13 +94,13 @@ def main():
         "{{heatmap}}": picture("contributions", "Contribution heatmap and streaks"),
         "{{projects}}": proj_html,
         "{{connect}}": (
-            picture("push-top", "Git push", "60%")
-            + picture("navy-linkedin", "Connect on LinkedIn", "20%", cfg["linkedin"])
-            + picture("navy-devpost", "View my Devpost projects", "20%", cfg["devpost"])
+            picture("flush-top", "Git push", "60%")
+            + picture("flush-linkedin", "Connect on LinkedIn", "20%", cfg["linkedin"])
+            + picture("flush-devpost", "View my Devpost projects", "20%", cfg["devpost"])
             + "<br>"
-            + picture("push-bottom", "Push progress", "60%")
-            + picture("navy-github", "GitHub profile", "20%", f"https://github.com/{cfg['username']}")
-            + picture("navy-email", f"Email {cfg['email']}", "20%", f"mailto:{cfg['email']}")
+            + picture("flush-bottom", "Push progress", "60%")
+            + picture("flush-github", "GitHub profile", "20%", f"https://github.com/{cfg['username']}")
+            + picture("flush-email", f"Email {cfg['email']}", "20%", f"mailto:{cfg['email']}")
         ).replace("<img ", '<img align="top" '),
     }
     for k, v in repl.items():

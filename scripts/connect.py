@@ -37,12 +37,12 @@ def build(cfg, data, t):
         f'<text class="done" x="424" y="135" font-size="12" fill="{t["hi"]}">connected.</text>',
     ]
     # Split between button rows so each link has its own image.
-    slices = [("push-top", 0, 0, 528, 104), ("push-bottom", 0, 104, 528, 72)]
+    slices = [("flush-top", 0, 0, 528, 104), ("flush-bottom", 0, 104, 528, 72)]
     for i, label in enumerate(("LinkedIn", "Devpost", "GitHub", "Email")):
         row, col = divmod(i, 2)
         left = 528 + col * 176
         top, height = (104, 72) if row else (0, 104)
-        slices.append((f"navy-{label.lower()}", left, top, 176, height))
+        slices.append((f"flush-{label.lower()}", left, top, 176, height))
         x, y = left + (50 if col == 0 else 10), 66 + row * 44
         label_width = len(label) * 15 * CHAR_W
         icon_x = x + (116 - 16 - 6 - label_width) / 2
@@ -51,12 +51,12 @@ def build(cfg, data, t):
             + button_icon(label, icon_x, y + 8)
             + f'<text x="{icon_x+22}" y="{y+21}" font-size="15" class="b" fill="#FFFFFF" filter="url(#labelGlow)" textLength="{label_width}">{label}</text></g>'
         )
-    # Each viewport shows a contiguous slice of the same terminal window.
+    # Fill rounded browser dimensions without letterboxing between adjacent slices.
     full = svg(W, H, "".join(body), t, css)
     return {
         name: full.replace(
             f'width="{W}" height="{H}" viewBox="0 0 {W} {H}"',
-            f'width="{width}" height="{height}" viewBox="{left} {top} {width} {height}"', 1
+            f'width="{width}" height="{height}" preserveAspectRatio="none" viewBox="{left} {top} {width} {height}"', 1
         )
         for name, left, top, width, height in slices
     }
