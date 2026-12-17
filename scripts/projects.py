@@ -5,17 +5,21 @@ W, H = 430, 156
 
 
 def _frame(t, title, i, count):
-    trail, margin = 200, 14
-    travel = W - 2 * margin
-    # A second copy keeps the tail visible as the tip wraps to the left.
-    streaks = "".join(
-        f'<rect x="{x}" y="1" width="{trail}" height="4" filter="url(#softEdge)"/>'
-        f'<rect x="{x}" y="1.5" width="{trail}" height="2.5"/>'
-        for x in (margin - trail, margin - trail + travel)
-    )
+    # Follow the two rounded corners and the straight top as one open path.
+    edge = f"M2 14 A12 12 0 0 1 14 2 H{W-14} A12 12 0 0 1 {W-2} 14"
+    # Align the leading ends of all dashes; shorter layers brighten the tip.
+    streaks = []
+    for k in range(32):
+        length = 45 - k * 1.4
+        color = t["accent"] if k < 14 else t["hi"] if k < 27 else "#F1FAFF"
+        streaks.append(
+            f'<path d="{edge}" pathLength="100" class="sweep" stroke="{color}" '
+            f'stroke-opacity="{.012 + k * .004:.3f}" stroke-dasharray="{length:.2f} {100-length:.2f}" '
+            f'style="--tip:{length:.2f}px"/>'
+        )
     css = (
         f".sweep{{animation:sweep 5s linear {-5*i/count:g}s infinite}}"
-        f"@keyframes sweep{{from{{transform:translateX(0)}}to{{transform:translateX({travel}px)}}}}"
+        "@keyframes sweep{from{stroke-dashoffset:var(--tip)}to{stroke-dashoffset:calc(var(--tip) - 100px)}}"
         f".pulse{{opacity:.25;animation:pulse 5s ease-in-out {i*0.7:.1f}s infinite both}}"
         "@keyframes pulse{0%,55%,100%{opacity:.25}25%{opacity:1}}"
     )
@@ -26,15 +30,10 @@ def _frame(t, title, i, count):
         f'<g class="pulse" filter="url(#bloom)">'
         f'<rect x="2" y="2" width="{W-4}" height="{H-4}" rx="12" fill="none" stroke="{t["glow"]}" stroke-width="4"/>'
         '<use href="#heading"/></g>'
-        '<defs><linearGradient id="trail">'
-        f'<stop stop-color="{t["glow"]}" stop-opacity="0"/>'
-        f'<stop offset=".55" stop-color="{t["hi"]}" stop-opacity=".45"/>'
-        '<stop offset="1" stop-color="#F1FAFF"/>'
-        '</linearGradient><filter id="softEdge" x="0%" width="100%" y="-300%" height="700%">'
-        '<feGaussianBlur stdDeviation="2.6"/></filter>'
-        f'<clipPath id="topEdge"><rect x="{margin}" width="{travel}" height="16"/></clipPath></defs>'
-        '<g clip-path="url(#topEdge)"><g class="sweep" fill="url(#trail)">'
-        f'{streaks}</g></g>'
+        '<defs><filter id="softEdge" y="-100%" height="300%">'
+        '<feGaussianBlur stdDeviation="2.6" result="glow"/>'
+        '<feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+        f'<g filter="url(#softEdge)" fill="none" stroke-width="2.5">{"".join(streaks)}</g>'
         '<g id="heading">'
         f'<g transform="translate(22,26)" fill="{t["accent"]}"><rect width="16" height="4"/><rect y="4" width="22" height="14"/></g>'
         f'<text x="52" y="42" font-size="15" class="b" fill="{t["hi"]}">{esc(trunc(title, 28))}</text>'
