@@ -21,6 +21,4 @@
 
 </div>
 
-<a href="https://www.linkedin.com/in/linhn177/"><img alt="Connect on LinkedIn" src="assets/dark/connect.svg" width="100%"></a>
-
-<p align="center"><a href="https://devpost.com/linhn177">View my hackathon projects on Devpost</a></p>
+<img alt="Git push progress" src="assets/dark/push.svg" width="60%"><a href="https://www.linkedin.com/in/linhn177/"><img alt="Connect on LinkedIn" src="assets/dark/linkedin.svg" width="20%"></a><a href="https://devpost.com/linhn177"><img alt="View my Devpost projects" src="assets/dark/devpost.svg" width="20%"></a>

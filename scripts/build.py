@@ -72,7 +72,7 @@ def main():
             "stack": stack.build(cfg, t, ROOT),
             "stats": stats.build(cfg, data, t),
             "contributions": heatmap.build(cfg, data, t),
-            "connect": connect.build(cfg, data, t),
+            **connect.build(cfg, data, t),
         }
         for i, r in enumerate(cards):
             files[f"project-{i}"] = projects.card(r, t, i) if r else projects.placeholder(t, i)
@@ -92,8 +92,11 @@ def main():
         "{{stats}}": picture("stats", "GitHub stats"),
         "{{heatmap}}": picture("contributions", "Contribution heatmap and streaks"),
         "{{projects}}": proj_html,
-        "{{devpost}}": cfg["devpost"],
-        "{{connect}}": picture("connect", "Connect on LinkedIn", href=cfg["linkedin"]),
+        "{{connect}}": (
+            picture("push", "Git push progress", "60%")
+            + picture("linkedin", "Connect on LinkedIn", "20%", cfg["linkedin"])
+            + picture("devpost", "View my Devpost projects", "20%", cfg["devpost"])
+        ),
     }
     for k, v in repl.items():
         tpl = tpl.replace(k, v)

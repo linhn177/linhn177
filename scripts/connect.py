@@ -1,5 +1,5 @@
-"""Footer: fake `git push` + LinkedIn button (whole image is wrapped in a link in the README)."""
-from svgkit import svg, window_bar, esc, CHAR_W
+"""Terminal footer split into adjacent images for independent README links."""
+from svgkit import svg, window_bar
 
 W, H = 880, 150
 
@@ -20,7 +20,18 @@ def build(cfg, data, t):
         f'<rect x="32" y="108" width="400" height="12" fill="{t["panel"]}" stroke="{t["border"]}" stroke-opacity=".6"/>',
         f'<rect class="bar" x="32" y="108" width="400" height="12" fill="{t["accent"]}"/>',
         f'<text class="done" x="444" y="119" font-size="12" fill="{t["hi"]}">connected.</text>',
-        f'<g class="btn"><rect x="600" y="58" width="244" height="56" rx="28" fill="{t["primary"]}"/>'
-        f'<text x="722" y="92" font-size="16" class="b" text-anchor="middle" fill="#E5FFF5">in/{esc(cfg["username"])}  →  LinkedIn</text></g>',
     ]
-    return svg(W, H, "".join(body), t, css)
+    for x, label in ((534, "LinkedIn"), (704, "Devpost")):
+        body.append(
+            f'<g class="btn"><rect x="{x}" y="60" width="156" height="52" rx="26" fill="{t["primary"]}"/>'
+            f'<text x="{x+78}" y="92" font-size="16" class="b" text-anchor="middle" fill="#FFFFFF">{label}  →</text></g>'
+        )
+    # Each viewport shows a contiguous slice of the same terminal window.
+    full = svg(W, H, "".join(body), t, css)
+    return {
+        name: full.replace(
+            f'width="{W}" height="{H}" viewBox="0 0 {W} {H}"',
+            f'width="{width}" height="{H}" viewBox="{left} 0 {width} {H}"', 1
+        )
+        for name, left, width in (("push", 0, 528), ("linkedin", 528, 176), ("devpost", 704, 176))
+    }
