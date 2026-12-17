@@ -3,7 +3,7 @@ import datetime as dt
 import math
 from svgkit import svg, window_bar, section_header
 
-W, H = 880, 270
+W, H = 880, 288
 CELL, GAP = 12, 3
 
 
