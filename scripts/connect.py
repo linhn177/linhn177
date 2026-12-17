@@ -39,7 +39,7 @@ def build(cfg, data, t):
         row, col = divmod(i, 2)
         left = 528 + col * 176
         top, height = (104, 72) if row else (0, 104)
-        slices.append((f"social-{label.lower()}", left, top, 176, height))
+        slices.append((f"centered-{label.lower()}", left, top, 176, height))
         x, y = left + 22, 57 + row * 54
         label_width = len(label) * 15 * CHAR_W
         icon_x = x + (132 - 16 - 6 - label_width) / 2
