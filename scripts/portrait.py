@@ -33,7 +33,7 @@ def portrait_fragment(levels, t, x0, y0, cell, T=22):
     for j, row in enumerate(levels):
         for i, lv in enumerate(row):
             rects.append(
-                f'<rect class="p d{rnd.randrange(36)}" x="{x0 + i*cell}" y="{y0 + j*cell}" width="{cell}" height="{cell}" fill="{ramp[lv]}"/>'
+                f'<rect class="p d{rnd.randrange(36)}" x="{x0 + i*cell}" y="{y0 + j*cell}" width="{cell}" height="{cell}" rx="{cell * 1.2 / 5.8:.2f}" fill="{ramp[lv]}"/>'
             )
     size = g * cell
     css = (
