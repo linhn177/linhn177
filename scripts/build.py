@@ -95,12 +95,13 @@ def main():
         "{{projects}}": proj_html,
         "{{connect}}": (
             picture("push-top", "Git push", "60%")
-            + picture("grid-linkedin", "Connect on LinkedIn", "20%", cfg["linkedin"])
-            + picture("grid-devpost", "View my Devpost projects", "20%", cfg["devpost"])
+            + picture("compact-linkedin", "Connect on LinkedIn", "20%", cfg["linkedin"])
+            + picture("compact-devpost", "View my Devpost projects", "20%", cfg["devpost"])
+            + "<br>"
             + picture("push-bottom", "Push progress", "60%")
-            + picture("grid-github", "GitHub profile", "20%", f"https://github.com/{cfg['username']}")
-            + picture("grid-email", f"Email {cfg['email']}", "20%", f"mailto:{cfg['email']}")
-        ).replace("<img ", '<img align="left" ') + '<br clear="all">',
+            + picture("compact-github", "GitHub profile", "20%", f"https://github.com/{cfg['username']}")
+            + picture("compact-email", f"Email {cfg['email']}", "20%", f"mailto:{cfg['email']}")
+        ).replace("<img ", '<img align="top" '),
     }
     for k, v in repl.items():
         tpl = tpl.replace(k, v)

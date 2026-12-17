@@ -27,11 +27,11 @@ def build(cfg, data, t):
         row, col = divmod(i, 2)
         left = 528 + col * 176
         top, height = (104, 72) if row else (0, 104)
-        slices.append((f"grid-{label.lower()}", left, top, 176, height))
-        x, y = left + 9, 46 + row * 64
+        slices.append((f"compact-{label.lower()}", left, top, 176, height))
+        x, y = left + 22, 57 + row * 54
         body.append(
-            f'<g class="btn"><rect x="{x}" y="{y}" width="158" height="52" rx="26" fill="{t["primary"]}"/>'
-            f'<text x="{x+79}" y="{y+32}" font-size="15" class="b" text-anchor="middle" fill="#FFFFFF">{label}  →</text></g>'
+            f'<g class="btn"><rect x="{x}" y="{y}" width="132" height="40" rx="20" fill="{t["primary"]}"/>'
+            f'<text x="{x+66}" y="{y+25}" font-size="15" class="b" text-anchor="middle" fill="#FFFFFF">{label}  →</text></g>'
         )
     # Each viewport shows a contiguous slice of the same terminal window.
     full = svg(W, H, "".join(body), t, css)
