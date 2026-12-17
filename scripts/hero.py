@@ -36,52 +36,118 @@ FONT5x7 = {
     " ": ["00000"] * 7,
 }
 
-W, H = 880, 280
+W, H = 880, 290
 
 
-def name_pixels(text, x0, y0, step, size, w, h):
-    rnd = random.Random(21)
-    out, col = [], 0
+ROWS = 7
+
+
+def glyph_cols(ch):
+    """5x7 glyph made a little thicker: every lit cell also lights its right neighbour (6 columns wide)."""
+    g = FONT5x7.get(ch, FONT5x7[" "])
+    return [[(row[c] == "1") or (c > 0 and row[c - 1] == "1") for c in range(5)] + [row[4] == "1"] for row in g]
+
+
+def name_cells(text):
+    """Return (set of lit (col,row) cells, total columns). Letters are 6 cols wide + 2 gap."""
+    lit, col = set(), 0
     for ch in text.upper():
-        glyph = FONT5x7.get(ch, FONT5x7[" "])
-        for r, row in enumerate(glyph):
-            for c, bit in enumerate(row):
-                if bit == "1":
-                    x, y = x0 + (col + c) * step, y0 + r * step
-                    dx, dy = rnd.randint(-420, 380) - 0, rnd.randint(-120, 200)
-                    out.append(
-                        f'<rect class="n d{rnd.randrange(12)} k{rnd.randrange(3)}" x="{x}" y="{y}" width="{size}" height="{size}" '
-                        f'style="--x:{dx}px;--y:{dy}px"/>'
-                    )
-        col += 6
-    return "".join(out), col * step - (step - size)
+        if ch == " ":
+            col += 4
+            continue
+        for r, row in enumerate(glyph_cols(ch)):
+            for c, on in enumerate(row):
+                if on:
+                    lit.add((col + c, r))
+        col += 8
+    return lit, max(1, col - 1)
+
+
+def name_matrix(text, x0, y0, step, size, t, T, start=3.2, hold=0.5, fade=2.2):
+    """Commit-calendar style matrix (7 rows) fades in; then column by column the name lights up and every
+    other cell disappears. The outro fades each column slowly (`fade` seconds), sweeping left to right."""
+    rnd = random.Random(33)
+    lit, ncols = name_cells(text)
+    cols, names, keyframes = [], [], []
+    per = 0.075
+    for c in range(ncols):
+        keep, drop, over = [], [], []
+        for r in range(ROWS):
+            x, y = x0 + c * step, y0 + r * step
+            lv = rnd.choices([0, 1, 2, 3], [55, 25, 14, 6])[0]
+            cell = f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="1.2" fill="{t["heat"][lv]}"/>'
+            if (c, r) in lit:
+                keep.append(cell)
+                over.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="1.2"/>')
+            else:
+                drop.append(cell)
+        d = c * 0.022                                   # this column's own loop start
+        rel = (start + c * per) - d                     # name lights up (relative to d)
+        cut = (start + c * per + hold * T) - d          # hard cut (relative to d)
+        pr, pc, pe = rel / T * 100, cut / T * 100, (cut + fade) / T * 100
+        keyframes.append(
+            f"@keyframes of{c}{{0%,{pr:.2f}%{{opacity:1}}{(rel + 0.7) / T * 100:.2f}%,100%{{opacity:0}}}}"
+            f"@keyframes cut{c}{{0%{{opacity:0}}5%,{pc:.2f}%{{opacity:1}}{pe:.2f}%,100%{{opacity:0}}}}"
+        )
+        cols.append(
+            f'<g style="animation:cut{c} {T}s linear infinite both;animation-delay:{d:.3f}s">{"".join(keep)}'
+            f'<g style="animation:of{c} {T}s ease-in infinite both;animation-delay:{d:.3f}s">{"".join(drop)}</g>'
+            + "</g>"
+        )
+        if over:
+            names.append(f'<g class="nm" style="animation-delay:{start + c*per:.2f}s">{"".join(over)}</g>')
+    return "".join(cols), "".join(names), "".join(keyframes), ncols * step, ncols * per
 
 
 def build(cfg, levels, t):
-    p_body, p_css = portrait_fragment(levels, t, 34, 60, 3)  # 64*3 = 192px
-    nx, ny, step, size = 270, 74, 7, 6
-    name, name_w = name_pixels(cfg["display_name"], nx, ny, step, size, W, H)
-    ty = ny + 7 * step + 38
-    tag = cfg["tagline"]
-    loc = cfg["location"]
-    css = p_css + f"""
-.n{{animation:asm 10s cubic-bezier(.2,.7,.2,1) infinite both}}
-@keyframes asm{{0%{{transform:translate(var(--x),var(--y));opacity:0}}28%,86%{{transform:translate(0,0);opacity:1}}100%{{transform:translate(var(--x),var(--y));opacity:0}}}}
-.k0{{fill:{t['text']}}}.k1{{fill:{t['hi']}}}.k2{{fill:{t['accent']}}}
+    T = 22  # seconds per loop: matrix appears, name + 2 lines are revealed together, hold, dissolve
+    start = 3.2
+    p_body, p_css = portrait_fragment(levels, t, 34, 62, 192 / len(levels), T)  # always 192px square
+    nx, ny, step, size = 270, 100, 6.8, 5.8   # ny: block of 3 lines is vertically centred next to the portrait
+    hold, fade = 0.5, 2.2
+    matrix, name, kf, name_w, sweep = name_matrix(cfg["display_name"], nx, ny, step, size, t, T, start, hold, fade)
+    ty = int(ny + 7 * step + 38)
+    tag, loc = cfg["tagline"], cfg["location"]
+    tw = len(tag) * 15 * CHAR_W
+    F = 90                                   # feather width of the soft edge (px)
+    W_ = name_w
+    speed = W_ / sweep                       # px/s: the soft front moves as fast as the name's sweep
+    a = (W_ + F) / speed / T * 100           # reveal done
+    b = hold * 100                           # hold until the name starts to fade away
+    c = b + (W_ + 2 * F) / speed / T * 100   # erase done
+    css = p_css + kf + f"""
+.nm{{animation:nm {T}s ease-in-out infinite both}}
+.nm rect{{fill:{t['text']}}}
+@keyframes nm{{0%{{opacity:0}}3.5%{{opacity:1}}{b:.1f}%{{opacity:1}}{b + fade / T * 100:.1f}%,100%{{opacity:0}}}}
 .cur{{animation:blink 1.06s steps(1) infinite}}@keyframes blink{{50%{{opacity:0}}}}
-.fade{{animation:fade 10s ease infinite both;animation-delay:1.4s}}
-@keyframes fade{{0%{{opacity:0}}12%,86%{{opacity:1}}100%{{opacity:0}}}}
-""" + "".join(f".n.d{k}{{animation-delay:{k*0.09:.2f}s}}" for k in range(12))
+.ma,.mb{{animation-duration:{T}s;animation-timing-function:linear;animation-iteration-count:infinite;animation-fill-mode:both;animation-delay:{start}s}}
+.ma{{animation-name:ma}}.mb{{animation-name:mb}}
+@keyframes ma{{0%{{transform:translateX(0)}}{a:.2f}%,100%{{transform:translateX({W_+F:.0f}px)}}}}
+@keyframes mb{{0%,{b}%{{transform:translateX(0)}}{c:.2f}%,100%{{transform:translateX({W_+2*F:.0f}px)}}}}
+"""
+    RA, RB = W_ + F, W_ + 2 * F
+    my0, mh = ty - 22, 80
+    defs = (
+        f'<defs><filter id="halo" x="-10%" y="-40%" width="120%" height="180%">'
+        f'<feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="b"/>'
+        f'<feColorMatrix in="b" type="matrix" values="0 0 0 0 {int(t["glow"][1:3],16)/255:.3f}  0 0 0 0 {int(t["glow"][3:5],16)/255:.3f}  0 0 0 0 {int(t["glow"][5:7],16)/255:.3f}  0 0 0 1.4 0" result="c"/>'
+        f'<feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+        # soft-edged reveal: white rect with a feathered right edge slides in; a black one with a feathered edge slides in to erase
+        f'<linearGradient id="gA"><stop offset="0" stop-color="#fff"/><stop offset="{W_/RA:.4f}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        f'<linearGradient id="gB"><stop offset="0" stop-color="#000"/><stop offset="{W_/RB:.4f}" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
+        f'<mask id="lm" maskUnits="userSpaceOnUse" x="0" y="{my0}" width="{W}" height="{mh}">'
+        f'<rect class="ma" x="{nx-RA}" y="{my0}" width="{RA}" height="{mh}" fill="url(#gA)"/>'
+        f'<rect class="mb" x="{nx-RB-F}" y="{my0}" width="{RB}" height="{mh}" fill="url(#gB)"/></mask></defs>'
+    )
     body = (
-        window_bar(W, f"{cfg['username']} / README.md", t)
+        defs
+        + window_bar(W, f"{cfg['username']} / README.md", t)
         + p_body
-        + name
-        + f'<g class="fade">'
-        f'<text x="{nx}" y="{ty}" font-size="15" fill="{t["text"]}" textLength="{len(tag)*15*CHAR_W}" lengthAdjust="spacing">{esc(tag)}</text>'
-        f'<rect x="{nx}" y="{ty+14}" width="{len(tag)*15*CHAR_W}" height="2" fill="{t["accent"]}" opacity=".6"/>'
-        f'<text x="{nx}" y="{ty+42}" font-size="14" fill="{t["muted"]}">'
-        f'<tspan fill="{t["hi"]}">&gt;</tspan> {esc(loc)}</text>'
-        f'<rect class="cur" x="{nx + (len(loc)+3)*14*CHAR_W}" y="{ty+30}" width="9" height="16" fill="{t["hi"]}"/>'
-        f"</g>"
+        + matrix
+        + f'<g filter="url(#halo)">{name}</g>'
+        + f'<g mask="url(#lm)">'
+        f'<text x="{nx}" y="{ty}" font-size="15" fill="{t["text"]}" textLength="{tw}" lengthAdjust="spacing">{esc(tag)}</text>'
+        f'<text x="{nx}" y="{ty+25}" font-size="14" fill="{t["muted"]}"><tspan fill="{t["hi"]}">&gt;</tspan> {esc(loc)}</text>'
+        f'<rect class="cur" x="{nx + (len(loc)+3)*14*CHAR_W}" y="{ty+13}" width="9" height="16" fill="{t["hi"]}"/></g>'
     )
     return svg(W, H, body, t, css)

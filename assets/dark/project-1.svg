@@ -2,10 +2,10 @@
 <style>
 text{font-family:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
 .b{font-weight:700}
-.sweep{animation:sweep 5s ease-in-out infinite;animation-delay:0.7s}@keyframes sweep{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(350px);opacity:0}}
+.sweep{animation:sweep 5s ease-in-out infinite;animation-delay:0.7s}@keyframes sweep{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(350px);opacity:0}}.ld{transform-box:fill-box;transform-origin:left center;animation:ld 4s steps(10) infinite}@keyframes ld{0%{transform:scaleX(0)}90%,100%{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
-<rect width="430" height="156" rx="14" fill="#071A3D"/>
-<rect x=".75" y=".75" width="428.5" height="154.5" rx="13.25" stroke="#174EA6" stroke-width="1.5" opacity=".55"/>
-<rect x="1" y="1" width="428" height="154" rx="13" fill="#0A2251"/><rect class="sweep" x="20" y="1.5" width="60" height="2.5" fill="#73D9C2"/><g transform="translate(22,26)" fill="#16A6B6"><rect width="16" height="4"/><rect y="4" width="22" height="14"/></g><text x="52" y="42" font-size="15" class="b" fill="#73D9C2">fullstackopen</text><text x="24" y="72" font-size="13" fill="#E5FFF5">My solutions to the Full Stack Open course by the</text><text x="24" y="92" font-size="13" fill="#E5FFF5">University of Helsinki.</text><text x="24" y="132" font-size="12" fill="#7FA3C7">★ 0</text><text x="82" y="132" font-size="12" fill="#7FA3C7">⑂ 0</text>
+<rect width="430" height="156" rx="14" fill="#050E1F"/>
+<rect x=".75" y=".75" width="428.5" height="154.5" rx="13.25" stroke="#1B4DD6" stroke-width="1.5" opacity=".55"/>
+<rect x="1" y="1" width="428" height="154" rx="13" fill="#0A1B3A"/><rect class="sweep" x="20" y="1.5" width="60" height="2.5" fill="#8FC1FF"/><g transform="translate(22,26)" fill="#5B94FD"><rect width="16" height="4"/><rect y="4" width="22" height="14"/></g><text x="52" y="42" font-size="15" class="b" fill="#8FC1FF">next-project</text><text x="24" y="76" font-size="13" fill="#F2F8FF">$ git init</text><text x="24" y="98" font-size="13" fill="#8AA0C7">building something new...</text><rect x="24" y="122" width="200" height="10" fill="#050E1F" stroke="#1B4DD6" stroke-opacity=".6"/><rect class="ld" x="24" y="122" width="200" height="10" fill="#5B94FD"/>
 </svg>

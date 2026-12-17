@@ -2,7 +2,7 @@
   "username": "linhn177",
   "display_name": "Linh Nguyen",
   "tagline": "B.S. Computer Science · University of South Florida",
-  "location": "Tampa, FL, USA",
+  "location": "Tampa, FL",
   "linkedin": "https://www.linkedin.com/in/linhn177/",
   "photo": {
     "path": "assets/photo/source.png",
@@ -11,7 +11,7 @@
       10,
       720
     ],
-    "grid": 64
+    "grid": 48
   },
   "about": [
     "init: B.S. Computer Science @ University of South Florida",

@@ -24,30 +24,26 @@ def build_levels(cfg, root):
     return levels
 
 
-def portrait_fragment(levels, t, x0, y0, cell):
-    """Return (svg_body, css). Pixels fade in with staggered delays; a scan line sweeps down."""
+def portrait_fragment(levels, t, x0, y0, cell, T=22):
+    """Pixels appear at random moments (~5s spread), hold, then dissolve randomly with the loop."""
     g = len(levels)
     rnd = random.Random(7)
     ramp = t["ramp"]
     rects = []
     for j, row in enumerate(levels):
         for i, lv in enumerate(row):
-            d = rnd.randrange(16)
             rects.append(
-                f'<rect class="p d{d}" x="{x0 + i*cell}" y="{y0 + j*cell}" width="{cell}" height="{cell}" fill="{ramp[lv]}"/>'
+                f'<rect class="p d{rnd.randrange(36)}" x="{x0 + i*cell}" y="{y0 + j*cell}" width="{cell}" height="{cell}" fill="{ramp[lv]}"/>'
             )
     size = g * cell
-    css = "".join(f".d{k}{{animation-delay:{k*0.14:.2f}s}}" for k in range(16))
-    css += (
-        ".p{animation:px 12s ease-in-out infinite both}"
-        "@keyframes px{0%{opacity:0}6%{opacity:1}93%{opacity:1}100%{opacity:0}}"
-        ".scan{animation:scan 4s linear infinite}"
-        f"@keyframes scan{{0%{{transform:translateY(0);opacity:0}}10%{{opacity:.9}}90%{{opacity:.9}}100%{{transform:translateY({size-3}px);opacity:0}}}}"
+    css = (
+        f".p{{animation:px {T}s ease-in-out infinite both}}"
+        "@keyframes px{0%{opacity:0}5.5%{opacity:1}88%{opacity:1}100%{opacity:0}}"
     )
+    css += "".join(f".d{k}{{animation-delay:{k*0.14:.2f}s}}" for k in range(36))  # after .p, or the shorthand resets the delay
     body = (
         f'<rect x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" rx="6" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1.5"/>'
         f'<clipPath id="pc"><rect x="{x0}" y="{y0}" width="{size}" height="{size}"/></clipPath>'
-        f'<g clip-path="url(#pc)">{"".join(rects)}'
-        f'<rect class="scan" x="{x0}" y="{y0}" width="{size}" height="3" fill="{t["hi"]}"/></g>'
+        f'<g clip-path="url(#pc)">{"".join(rects)}</g>'
     )
     return body, css
