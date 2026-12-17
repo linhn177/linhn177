@@ -1,37 +1,21 @@
 """Featured project cards (one SVG per card so each can be a real link)."""
-import random
 from svgkit import svg, esc, wrap, trunc
 
 W, H = 430, 156
 
 
-def _sweep(i, count, travel):
-    # Each standalone SVG needs the same shuffled timeline. Leave 0.5s for load skew.
-    rng = random.Random(177)
-    slots = []
-    for _ in range(8):
-        order = rng.sample(range(count), count)
-        if slots and order[0] == slots[-1]:
-            order.reverse()
-        slots.extend(order)
-    if slots[-1] == slots[0]:
-        slots[-2], slots[-1] = slots[-1], slots[-2]
-    duration = len(slots) * 5.5
-    frames = []
-    for slot, card_id in enumerate(slots):
-        if card_id != i:
-            continue
-        for offset, x, opacity in [(0, 0, 0), (.75, .05, 1), (4.25, .95, 1), (5, 1, 0)]:
-            pct = (slot * 5.5 + offset) * 100 / duration
-            frames.append(f"{pct:.5f}%{{transform:translateX({travel*x:g}px);opacity:{opacity}}}")
-    return (f".sweep{{opacity:0;animation:sweep {duration:g}s linear infinite}}"
-            + "@keyframes sweep{" + "".join(frames) + "}")
-
-
 def _frame(t, title, i, count):
-    trail = 200
-    start = 80 - trail  # Keep the original leading edge travel from 80 to W.
-    css = _sweep(i, count, W - 80) + (
+    trail, margin = 200, 14
+    travel = W - 2 * margin
+    # A second copy keeps the tail visible as the tip wraps to the left.
+    streaks = "".join(
+        f'<rect x="{x}" y="1" width="{trail}" height="4" filter="url(#softEdge)"/>'
+        f'<rect x="{x}" y="1.5" width="{trail}" height="2.5"/>'
+        for x in (margin - trail, margin - trail + travel)
+    )
+    css = (
+        f".sweep{{animation:sweep 5s linear {-5*i/count:g}s infinite}}"
+        f"@keyframes sweep{{from{{transform:translateX(0)}}to{{transform:translateX({travel}px)}}}}"
         f".pulse{{opacity:.25;animation:pulse 5s ease-in-out {i*0.7:.1f}s infinite both}}"
         "@keyframes pulse{0%,55%,100%{opacity:.25}25%{opacity:1}}"
     )
@@ -48,10 +32,9 @@ def _frame(t, title, i, count):
         '<stop offset="1" stop-color="#F1FAFF"/>'
         '</linearGradient><filter id="softEdge" x="0%" width="100%" y="-300%" height="700%">'
         '<feGaussianBlur stdDeviation="2.6"/></filter>'
-        f'<clipPath id="topEdge"><rect x="14" width="{W-28}" height="16"/></clipPath></defs>'
+        f'<clipPath id="topEdge"><rect x="{margin}" width="{travel}" height="16"/></clipPath></defs>'
         '<g clip-path="url(#topEdge)"><g class="sweep" fill="url(#trail)">'
-        f'<rect x="{start}" y="1" width="{trail}" height="4" filter="url(#softEdge)"/>'
-        f'<rect x="{start}" y="1.5" width="{trail}" height="2.5"/></g></g>'
+        f'{streaks}</g></g>'
         '<g id="heading">'
         f'<g transform="translate(22,26)" fill="{t["accent"]}"><rect width="16" height="4"/><rect y="4" width="22" height="14"/></g>'
         f'<text x="52" y="42" font-size="15" class="b" fill="{t["hi"]}">{esc(trunc(title, 28))}</text>'
