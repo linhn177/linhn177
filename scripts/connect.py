@@ -21,10 +21,14 @@ def build(cfg, data, t):
         f'<rect class="bar" x="32" y="108" width="216" height="12" fill="{t["accent"]}"/>',
         f'<text class="done" x="258" y="119" font-size="12" fill="{t["hi"]}">connected.</text>',
     ]
-    for x, label in ((362, "LinkedIn"), (538, "Devpost"), (714, "GitHub")):
+    slices = [("terminal", 0, 352)]
+    for i, label in enumerate(("LinkedIn", "Devpost", "GitHub", "Email")):
+        left = 352 + i * 132
+        slices.append((f"contact-{label.lower()}", left, 132))
+        x = left + 7
         body.append(
-            f'<g class="btn"><rect x="{x}" y="60" width="156" height="52" rx="26" fill="{t["primary"]}"/>'
-            f'<text x="{x+78}" y="92" font-size="16" class="b" text-anchor="middle" fill="#FFFFFF">{label}  →</text></g>'
+            f'<g class="btn"><rect x="{x}" y="60" width="118" height="52" rx="26" fill="{t["primary"]}"/>'
+            f'<text x="{x+59}" y="92" font-size="15" class="b" text-anchor="middle" fill="#FFFFFF">{label}  →</text></g>'
         )
     # Each viewport shows a contiguous slice of the same terminal window.
     full = svg(W, H, "".join(body), t, css)
@@ -33,5 +37,5 @@ def build(cfg, data, t):
             f'width="{W}" height="{H}" viewBox="0 0 {W} {H}"',
             f'width="{width}" height="{H}" viewBox="{left} 0 {width} {H}"', 1
         )
-        for name, left, width in (("terminal", 0, 352), ("link-linkedin", 352, 176), ("link-devpost", 528, 176), ("link-github", 704, 176))
+        for name, left, width in slices
     }

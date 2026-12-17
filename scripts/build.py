@@ -95,9 +95,10 @@ def main():
         "{{projects}}": proj_html,
         "{{connect}}": (
             picture("terminal", "Git push progress", "40%")
-            + picture("link-linkedin", "Connect on LinkedIn", "20%", cfg["linkedin"])
-            + picture("link-devpost", "View my Devpost projects", "20%", cfg["devpost"])
-            + picture("link-github", "GitHub profile", "20%", f"https://github.com/{cfg['username']}")
+            + picture("contact-linkedin", "Connect on LinkedIn", "15%", cfg["linkedin"])
+            + picture("contact-devpost", "View my Devpost projects", "15%", cfg["devpost"])
+            + picture("contact-github", "GitHub profile", "15%", f"https://github.com/{cfg['username']}")
+            + picture("contact-email", f"Email {cfg['email']}", "15%", f"mailto:{cfg['email']}")
         ),
     }
     for k, v in repl.items():
