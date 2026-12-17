@@ -2,7 +2,7 @@
 <style>
 text{font-family:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
 .b{font-weight:700}
-.sweep{animation:sweep 3s ease-in-out infinite backwards;animation-delay:0.0s}@keyframes sweep{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(190px);opacity:0}}.pulse{opacity:.25;animation:pulse 5s ease-in-out 0.0s infinite both}@keyframes pulse{0%,55%,100%{opacity:.25}25%{opacity:1}}
+.sweep{animation:sweep 1.5s ease-in-out infinite backwards;animation-delay:0.0s}@keyframes sweep{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(190px);opacity:0}}.pulse{opacity:.25;animation:pulse 5s ease-in-out 0.0s infinite both}@keyframes pulse{0%,55%,100%{opacity:.25}25%{opacity:1}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <rect width="430" height="156" rx="14" fill="#F4F8FF"/>

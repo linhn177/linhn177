@@ -7,7 +7,7 @@ W, H = 430, 156
 def _frame(t, title, i):
     trail = 200
     css = (
-        f".sweep{{animation:sweep 3s ease-in-out infinite backwards;animation-delay:{i*0.7:.1f}s}}"
+        f".sweep{{animation:sweep 1.5s ease-in-out infinite backwards;animation-delay:{i*0.7:.1f}s}}"
         f"@keyframes sweep{{0%{{transform:translateX(0);opacity:0}}15%,85%{{opacity:1}}100%{{transform:translateX({W-trail-40}px);opacity:0}}}}"
         f".pulse{{opacity:.25;animation:pulse 5s ease-in-out {i*0.7:.1f}s infinite both}}"
         "@keyframes pulse{0%,55%,100%{opacity:.25}25%{opacity:1}}"
