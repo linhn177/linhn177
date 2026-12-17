@@ -53,18 +53,19 @@ def portrait_fragment(levels, t, x0, y0, cell, T=22):
         "76.7%,100%{transform:scale(0)}}"
     )
     css += "".join(f".d{k}{{animation-delay:{k/60:.4f}s}}" for k in range(frames))  # after .p, or the shorthand resets the delay
+    # A negative offset moves the highlight clockwise by one full perimeter.
     css += (
-        ".frameGlow{opacity:.6;animation:framePulse 5s ease-in-out infinite}"
-        "@keyframes framePulse{0%,100%{opacity:.35}50%{opacity:1}}"
+        ".runner{stroke-dasharray:9 91;stroke-linecap:round;animation:orbit 4s linear infinite}"
+        "@keyframes orbit{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}"
     )
+    frame = f'x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" rx="2.5" fill="none"'
     body = (
         '<defs><filter id="frameBlur" x="-15%" y="-15%" width="130%" height="130%">'
-        '<feGaussianBlur stdDeviation="4"/></filter>'
-        '</defs>'
-        f'<rect class="frameGlow" x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" '
-        f'rx="2.5" fill="none" stroke="{t["glow"]}" stroke-width="4" filter="url(#frameBlur)"/>'
-
-        f'<rect x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" rx="2.5" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>'
+        '<feGaussianBlur stdDeviation="2.6"/></filter></defs>'
+        f'<rect {frame} stroke="{t["border"]}" stroke-width="1.5"/>'
+        f'<rect {frame} class="runner" pathLength="100" stroke="{t["glow"]}" stroke-width="5" filter="url(#frameBlur)"/>'
+        f'<rect {frame} class="runner" pathLength="100" stroke="{t["hi"]}" stroke-width="2.5"/>'
+        f'<rect {frame} class="runner" pathLength="100" stroke="#F1FAFF" stroke-width="1"/>'
         f'<clipPath id="pc"><rect x="{x0}" y="{y0}" width="{size}" height="{size}"/></clipPath>'
         f'<g clip-path="url(#pc)">{"".join(rects)}</g>'
     )
