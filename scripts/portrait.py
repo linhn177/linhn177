@@ -25,7 +25,7 @@ def build_levels(cfg, root):
 
 
 def portrait_fragment(levels, t, x0, y0, cell, T=22):
-    """Pixels switch on over 5s, hold, then switch off over the last 5s."""
+    """Pixels pop into place in random order, hold, then shrink away."""
     g = len(levels)
     # Spread the reveal evenly across five seconds at 60 frames per second.
     frames = 300
@@ -42,13 +42,18 @@ def portrait_fragment(levels, t, x0, y0, cell, T=22):
                 f'<rect class="p d{order[j*g+i]}" x="{x0 + i*cell + inset:.3f}" y="{y0 + j*cell + inset:.3f}" width="{pixel:.3f}" height="{pixel:.3f}" rx="{pixel * 1.2 / 5.8:.2f}" fill="{ramp[lv]}"/>'
             )
     size = g * cell
+    # A brief overshoot stays within the gap between adjacent pixels.
     css = (
-        f".p{{animation:px {T}s steps(1, end) infinite both}}"
-        "@keyframes px{0%{opacity:0}0.1%{opacity:1}76%,100%{opacity:0}}"
+        ".p{transform-box:fill-box;transform-origin:center;"
+        f"animation:px {T}s ease-out infinite both}}"
+        "@keyframes px{0%{transform:scale(0)}"
+        "0.85%{transform:scale(1.16)}"
+        "1.55%,76%{transform:scale(1)}"
+        "76.7%,100%{transform:scale(0)}}"
     )
     css += "".join(f".d{k}{{animation-delay:{k/60:.4f}s}}" for k in range(frames))  # after .p, or the shorthand resets the delay
     body = (
-        f'<rect x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" rx="6" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>'
+        f'<rect x="{x0-6}" y="{y0-6}" width="{size+12}" height="{size+12}" rx="2.5" fill="none" stroke="{t["border"]}" stroke-width="1.5"/>'
         f'<clipPath id="pc"><rect x="{x0}" y="{y0}" width="{size}" height="{size}"/></clipPath>'
         f'<g clip-path="url(#pc)">{"".join(rects)}</g>'
     )
