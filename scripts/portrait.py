@@ -29,11 +29,14 @@ def portrait_fragment(levels, t, x0, y0, cell, T=22):
     g = len(levels)
     rnd = random.Random(7)
     ramp = t["ramp"]
+    # Match the name matrix: 5.8 units of color per 6.8-unit step.
+    pixel = cell * 5.8 / 6.8
+    inset = (cell - pixel) / 2
     rects = []
     for j, row in enumerate(levels):
         for i, lv in enumerate(row):
             rects.append(
-                f'<rect class="p d{rnd.randrange(36)}" x="{x0 + i*cell}" y="{y0 + j*cell}" width="{cell}" height="{cell}" rx="{cell * 1.2 / 5.8:.2f}" fill="{ramp[lv]}"/>'
+                f'<rect class="p d{rnd.randrange(36)}" x="{x0 + i*cell + inset:.3f}" y="{y0 + j*cell + inset:.3f}" width="{pixel:.3f}" height="{pixel:.3f}" rx="{pixel * 1.2 / 5.8:.2f}" fill="{ramp[lv]}"/>'
             )
     size = g * cell
     css = (
