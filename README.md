@@ -1,6 +1,6 @@
 <div align="center">
 
-<img alt="Linh Nguyen — B.S. Computer Science · University of South Florida" src="assets/dark/hero.svg" width="100%">
+<img alt="Linh Nguyen — B.S. Computer Science · University of South Florida" src="assets/dark/portrait.svg" width="100%">
 
 </div>
 
@@ -21,4 +21,4 @@
 
 </div>
 
-<img alt="Git push progress" src="assets/dark/push.svg" width="60%"><a href="https://www.linkedin.com/in/linhn177/"><img alt="Connect on LinkedIn" src="assets/dark/linkedin.svg" width="20%"></a><a href="https://devpost.com/linhn177"><img alt="View my Devpost projects" src="assets/dark/devpost.svg" width="20%"></a>
+<img alt="Git push progress" src="assets/dark/terminal.svg" width="40%"><a href="https://www.linkedin.com/in/linhn177/"><img alt="Connect on LinkedIn" src="assets/dark/link-linkedin.svg" width="20%"></a><a href="https://devpost.com/linhn177"><img alt="View my Devpost projects" src="assets/dark/link-devpost.svg" width="20%"></a><a href="https://github.com/linhn177"><img alt="GitHub profile" src="assets/dark/link-github.svg" width="20%"></a>

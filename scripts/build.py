@@ -67,7 +67,7 @@ def main():
         for old in out.glob("project-*.svg"):
             old.unlink()
         files = {
-            "hero": hero.build(cfg, levels, t),
+            "portrait": hero.build(cfg, levels, t),
             "about": about.build(cfg, t),
             "stack": stack.build(cfg, t, ROOT),
             "stats": stats.build(cfg, data, t),
@@ -86,16 +86,17 @@ def main():
     )
     tpl = (ROOT / "README.template.md").read_text(encoding="utf-8")
     repl = {
-        "{{hero}}": picture("hero", f"{cfg['display_name']} — {cfg['tagline']}"),
+        "{{hero}}": picture("portrait", f"{cfg['display_name']} — {cfg['tagline']}"),
         "{{about}}": picture("about", "About me as a git log"),
         "{{stack}}": picture("stack", "Technology stack"),
         "{{stats}}": picture("stats", "GitHub stats"),
         "{{heatmap}}": picture("contributions", "Contribution heatmap and streaks"),
         "{{projects}}": proj_html,
         "{{connect}}": (
-            picture("push", "Git push progress", "60%")
-            + picture("linkedin", "Connect on LinkedIn", "20%", cfg["linkedin"])
-            + picture("devpost", "View my Devpost projects", "20%", cfg["devpost"])
+            picture("terminal", "Git push progress", "40%")
+            + picture("link-linkedin", "Connect on LinkedIn", "20%", cfg["linkedin"])
+            + picture("link-devpost", "View my Devpost projects", "20%", cfg["devpost"])
+            + picture("link-github", "GitHub profile", "20%", f"https://github.com/{cfg['username']}")
         ),
     }
     for k, v in repl.items():

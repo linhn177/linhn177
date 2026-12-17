@@ -17,11 +17,11 @@ def build(cfg, data, t):
         f'<text x="32" y="70" font-size="14" fill="{t["hi"]}">$</text>',
         f'<text x="52" y="70" font-size="14" fill="{t["text"]}">git push origin main</text>',
         f'<text x="32" y="96" font-size="12" fill="{t["muted"]}">Writing objects: 100% ({n}/{n}), done.</text>',
-        f'<rect x="32" y="108" width="400" height="12" fill="{t["panel"]}" stroke="{t["border"]}" stroke-opacity=".6"/>',
-        f'<rect class="bar" x="32" y="108" width="400" height="12" fill="{t["accent"]}"/>',
-        f'<text class="done" x="444" y="119" font-size="12" fill="{t["hi"]}">connected.</text>',
+        f'<rect x="32" y="108" width="216" height="12" fill="{t["panel"]}" stroke="{t["border"]}" stroke-opacity=".6"/>',
+        f'<rect class="bar" x="32" y="108" width="216" height="12" fill="{t["accent"]}"/>',
+        f'<text class="done" x="258" y="119" font-size="12" fill="{t["hi"]}">connected.</text>',
     ]
-    for x, label in ((534, "LinkedIn"), (704, "Devpost")):
+    for x, label in ((362, "LinkedIn"), (538, "Devpost"), (714, "GitHub")):
         body.append(
             f'<g class="btn"><rect x="{x}" y="60" width="156" height="52" rx="26" fill="{t["primary"]}"/>'
             f'<text x="{x+78}" y="92" font-size="16" class="b" text-anchor="middle" fill="#FFFFFF">{label}  →</text></g>'
@@ -33,5 +33,5 @@ def build(cfg, data, t):
             f'width="{W}" height="{H}" viewBox="0 0 {W} {H}"',
             f'width="{width}" height="{H}" viewBox="{left} 0 {width} {H}"', 1
         )
-        for name, left, width in (("push", 0, 528), ("linkedin", 528, 176), ("devpost", 704, 176))
+        for name, left, width in (("terminal", 0, 352), ("link-linkedin", 352, 176), ("link-devpost", 528, 176), ("link-github", 704, 176))
     }
