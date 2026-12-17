@@ -22,8 +22,12 @@ def build(cfg, data, t):
         ".bar{transform-box:fill-box;transform-origin:left center;animation:push 6s steps(24) infinite both}"
         "@keyframes push{0%{transform:scaleX(0)}70%,95%{transform:scaleX(1)}100%{transform:scaleX(0)}}"
         ".done{animation:done 6s steps(1) infinite both}@keyframes done{0%,69%{opacity:0}70%,95%{opacity:1}100%{opacity:0}}"
+        ".ring{opacity:.12;animation:ring 6s ease-in-out infinite both}"
+        "@keyframes ring{0%,30%,100%{opacity:.08}15%{opacity:1}}"
     )
     body = [
+        '<defs><filter id="ringGlow" x="-10%" y="-30%" width="120%" height="160%">'
+        '<feGaussianBlur stdDeviation="2.1"/></filter></defs>',
         '<defs><filter id="labelGlow" x="-25%" y="-75%" width="150%" height="250%">'
         '<feGaussianBlur stdDeviation="1.8"/>'
         '<feComponentTransfer><feFuncA type="linear" slope="0.85"/></feComponentTransfer>'
@@ -42,12 +46,18 @@ def build(cfg, data, t):
         row, col = divmod(i, 2)
         left = 528 + col * 176
         top, height = (104, 72) if row else (0, 104)
-        slices.append((f"flush-{label.lower()}", left, top, 176, height))
+        slices.append((f"pulse-{label.lower()}", left, top, 176, height))
         x, y = left + (50 if col == 0 else 10), 66 + row * 44
         label_width = len(label) * 15 * CHAR_W
         icon_x = x + (116 - 16 - 6 - label_width) / 2
+        # Pulse clockwise around the grid.
+        delay = (0, 1.5, 4.5, 3)[i]
+        bounds = f'x="{x}" y="{y}" width="116" height="32" rx="5"'
         body.append(
-            f'<g class="btn"><rect x="{x}" y="{y}" width="116" height="32" rx="5" fill="#102B57" stroke="#21477C"/>'
+            f'<g class="btn"><rect {bounds} fill="#102B57" stroke="#21477C"/>'
+            f'<g class="ring" style="animation-delay:{delay}s" fill="none">'
+            f'<rect {bounds} stroke="{t["glow"]}" stroke-width="4" filter="url(#ringGlow)"/>'
+            f'<rect {bounds} stroke="{t["hi"]}" stroke-width="1.2"/></g>'
             + button_icon(label, icon_x, y + 8)
             + f'<text x="{icon_x+22}" y="{y+21}" font-size="15" class="b" fill="#FFFFFF" filter="url(#labelGlow)" textLength="{label_width}">{label}</text></g>'
         )
