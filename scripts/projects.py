@@ -1,14 +1,36 @@
 """Featured project cards (one SVG per card so each can be a real link)."""
+import random
 from svgkit import svg, esc, wrap, trunc
 
 W, H = 430, 156
 
 
-def _frame(t, title, i):
+def _sweep(i, count, travel):
+    # Each standalone SVG needs the same shuffled timeline. Leave 0.5s for load skew.
+    rng = random.Random(177)
+    slots = []
+    for _ in range(8):
+        order = rng.sample(range(count), count)
+        if slots and order[0] == slots[-1]:
+            order.reverse()
+        slots.extend(order)
+    if slots[-1] == slots[0]:
+        slots[-2], slots[-1] = slots[-1], slots[-2]
+    duration = len(slots) * 2.5
+    frames = []
+    for slot, card_id in enumerate(slots):
+        if card_id != i:
+            continue
+        for offset, x, opacity in [(0, 0, 0), (.3, .08, 1), (1.7, .92, 1), (2, 1, 0)]:
+            pct = (slot * 2.5 + offset) * 100 / duration
+            frames.append(f"{pct:.5f}%{{transform:translateX({travel*x:g}px);opacity:{opacity}}}")
+    return (f".sweep{{opacity:0;animation:sweep {duration:g}s linear infinite}}"
+            + "@keyframes sweep{" + "".join(frames) + "}")
+
+
+def _frame(t, title, i, count):
     trail = 200
-    css = (
-        f".sweep{{animation:sweep 1.5s ease-in-out infinite backwards;animation-delay:{i*0.7:.1f}s}}"
-        f"@keyframes sweep{{0%{{transform:translateX(0);opacity:0}}15%,85%{{opacity:1}}100%{{transform:translateX({W-trail-40}px);opacity:0}}}}"
+    css = _sweep(i, count, W - trail - 40) + (
         f".pulse{{opacity:.25;animation:pulse 5s ease-in-out {i*0.7:.1f}s infinite both}}"
         "@keyframes pulse{0%,55%,100%{opacity:.25}25%{opacity:1}}"
     )
@@ -38,8 +60,8 @@ def _frame(t, title, i):
     return head, css
 
 
-def card(repo, t, i):
-    head, css = _frame(t, repo["name"], i)
+def card(repo, t, i, count=4):
+    head, css = _frame(t, repo["name"], i, count)
     lines = wrap(repo.get("description") or "No description yet.", 50, 3)
     body = [head]
     for k, ln in enumerate(lines):
@@ -55,8 +77,8 @@ def card(repo, t, i):
     return svg(W, H, "".join(body), t, css)
 
 
-def placeholder(t, i):
-    head, css = _frame(t, "next-project", i)
+def placeholder(t, i, count=4):
+    head, css = _frame(t, "next-project", i, count)
     css += ".ld{transform-box:fill-box;transform-origin:left center;animation:ld 4s steps(10) infinite}@keyframes ld{0%{transform:scaleX(0)}90%,100%{transform:scaleX(1)}}"
     body = [
         head,
