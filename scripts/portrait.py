@@ -25,7 +25,7 @@ def build_levels(cfg, root):
 
 
 def portrait_fragment(levels, t, x0, y0, cell, T=22):
-    """Pixels pop into place in random order, hold, then shrink away."""
+    """Pixels pop into place in random order, hold, then pop out in reverse."""
     g = len(levels)
     # Spread the reveal evenly across five seconds at 60 frames per second.
     frames = 300
@@ -48,7 +48,8 @@ def portrait_fragment(levels, t, x0, y0, cell, T=22):
         f"animation:px {T}s ease-out infinite both}}"
         "@keyframes px{0%{transform:scale(0)}"
         "0.85%{transform:scale(1.16)}"
-        "1.55%,76%{transform:scale(1)}"
+        "1.55%,75.15%{transform:scale(1);animation-timing-function:ease-in}"
+        "75.85%{transform:scale(1.16);animation-timing-function:ease-in}"
         "76.7%,100%{transform:scale(0)}}"
     )
     css += "".join(f".d{k}{{animation-delay:{k/60:.4f}s}}" for k in range(frames))  # after .p, or the shorthand resets the delay

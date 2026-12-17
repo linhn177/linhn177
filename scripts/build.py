@@ -57,7 +57,7 @@ def main():
             data = github_data.empty()
 
     levels = portrait.build_levels(cfg, ROOT)
-    banner = f"portrait-pop-{len(levels)}"
+    banner = f"portrait-pop-loop-{len(levels)}"
     chosen = pick_projects(cfg, data)
     cards = chosen[:] + [None] * max(0, 2 - len(chosen))  # always at least 2 cards
     cards = cards[: max(2, len(chosen))]
