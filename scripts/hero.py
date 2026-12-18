@@ -60,7 +60,7 @@ def name_cells(text):
                 if on:
                     lit.add((col + c, r))
         col += 8
-    return lit, max(1, col - 1)
+    return lit, max(1, col - 2)  # Exclude both spacing columns after the last letter.
 
 
 def name_matrix(text, x0, y0, step, size, t, T, start=3.2, hold=0.5, fade=2.2):
