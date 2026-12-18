@@ -6,6 +6,7 @@ Usage:
   python scripts/build.py --demo     # sample data, no network needed for the API (icons still download)
 """
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -20,7 +21,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def picture(name, alt, width="100%", href=None):
-    img = f'<img alt="{alt}" src="assets/dark/{name}.svg" width="{width}">'
+    version = ""
+    if name == "about" or name.startswith("portrait-trail-"):
+        content = (ROOT / "assets" / "dark" / f"{name}.svg").read_bytes()
+        version = "?v=" + hashlib.sha256(content).hexdigest()[:10]
+    img = f'<img alt="{alt}" src="assets/dark/{name}.svg{version}" width="{width}">'
     return f'<a href="{href}">{img}</a>' if href else img
 
 

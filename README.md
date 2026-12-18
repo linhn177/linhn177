@@ -1,10 +1,10 @@
 <div align="center">
 
-<img alt="Linh Nguyen — CS ’30 · University of South Florida" src="assets/dark/portrait-trail-44.svg" width="100%">
+<img alt="Linh Nguyen — CS ’30 · University of South Florida" src="assets/dark/portrait-trail-44.svg?v=3130ad04e3" width="100%">
 
 </div>
 
-<img alt="About me as a git log" src="assets/dark/about.svg" width="100%">
+<img alt="About me as a git log" src="assets/dark/about.svg?v=07e0ee34f1" width="100%">
 
 <img alt="Technology stack" src="assets/dark/stack-glow.svg" width="100%">
 
