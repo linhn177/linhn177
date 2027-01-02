@@ -1,6 +1,6 @@
 <div align="center">
 
-<img alt="Linh Nguyen — CS ’30 · USF" src="assets/dark/portrait-trail-44.svg?v=1ddea4ac05" width="100%">
+<img alt="Linh Nguyen — CS ’30 · USF" src="assets/dark/portrait-trail-44.svg?v=d827283b45" width="100%">
 
 </div>
 
